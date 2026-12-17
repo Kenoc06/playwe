@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Playwe
 
-## Getting Started
+Plataforma web de minijuegos bíblicos diarios. El nombre es provisional y se cambia desde `src/config/app.ts`.
 
-First, run the development server:
+**Estado:** Fase 1 (preparación) completada. Aún no hay juegos ni identidad visual definitiva.
+
+## Modos de juego previstos
+
+1. **Adivina la palabra**: palabra bíblica diaria, estilo Wordle.
+2. **Character Dle**: adivinar un personaje bíblico comparando características.
+3. **Crucigrama**: crucigrama bíblico diario.
+
+Todos los desafíos cambian a las 00:00 de la zona horaria `America/Panama`.
+
+## Tecnologías
+
+| Tecnología            | Versión | Función                 |
+| --------------------- | ------- | ----------------------- |
+| Next.js (App Router)  | 16.5.2  | Framework principal     |
+| React                 | 19.3.1  | Interfaces              |
+| TypeScript            | 5.9.3   | Lenguaje                |
+| Tailwind CSS          | 4.3.3   | Estilos                 |
+| Supabase (PostgreSQL) | -       | Backend y base de datos |
+| Zod                   | 4.6.7   | Validación de datos     |
+| Vitest                | 5.1.2   | Pruebas unitarias       |
+| Playwright            | 1.66.0  | Pruebas de interfaz     |
+| Vercel                | -       | Hosting y despliegue    |
+
+## Requisitos
+
+- Node.js **22.12 o superior** (lo exige Vitest 5).
+- npm 10 o superior.
+- Git.
+
+## Instalación
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Kenoc06/playwe.git
+cd playwe
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Crea `.env.local` a partir de `.env.example` y completa los valores de tu proyecto de Supabase de **desarrollo**:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`SUPABASE_SERVICE_ROLE_KEY` es privada: salta todas las reglas de seguridad. No la pongas nunca en una variable `NEXT_PUBLIC_*`, ni en el código, ni en un commit.
 
-## Learn More
+Comprueba la conexión y arranca:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run db:check
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+La aplicación queda en <http://localhost:3000>.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Comando            | Qué hace                                              |
+| ------------------ | ----------------------------------------------------- |
+| `npm run dev`      | Servidor de desarrollo                                |
+| `npm run build`    | Compilación de producción                             |
+| `npm run check`    | Tipos + ESLint + formato + pruebas unitarias          |
+| `npm run test`     | Pruebas unitarias (Vitest)                            |
+| `npm run e2e`      | Pruebas de interfaz (Playwright)                      |
+| `npm run format`   | Aplica el formato de Prettier                         |
+| `npm run db:check` | Verifica la conexión con Supabase usando `.env.local` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La primera vez que uses `npm run e2e`, instala el navegador con `npx playwright install chromium`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura
+
+```text
+playwe/
+├── public/            Imágenes, iconos y logotipos
+├── scripts/           Utilidades de línea de comandos
+├── src/
+│   ├── app/           Rutas (Next.js App Router)
+│   ├── components/    Componentes visuales reutilizables
+│   ├── modules/       Un módulo independiente por modo de juego
+│   ├── services/      Lógica de negocio y acceso a datos
+│   ├── hooks/         Hooks de React
+│   ├── lib/           Utilidades de infraestructura (Supabase, fechas)
+│   ├── schemas/       Esquemas de validación (Zod)
+│   ├── types/         Tipos compartidos
+│   ├── config/        Configuración central y variables de entorno
+│   └── utils/         Funciones auxiliares
+├── supabase/          Migraciones, datos semilla y funciones
+├── tests/             Pruebas (unitarias y e2e)
+└── docs/              Documentación técnica
+```
+
+## Flujo de trabajo con Git
+
+- `main`: versión estable (producción).
+- `develop`: integración y desarrollo.
+- `feature/nombre`, `fix/nombre`, `hotfix/nombre`: ramas de trabajo que se fusionan mediante Pull Request.
+
+Los commits siguen el formato `tipo: descripción` (`feat`, `fix`, `docs`, `chore`, `test`).
+
+## Documentación
+
+- [Arquitectura y decisiones técnicas](docs/architecture.md)
+- [Ambientes: desarrollo y producción](docs/environments.md)
+- [Registro de cambios](CHANGELOG.md)
