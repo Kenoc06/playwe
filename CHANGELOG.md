@@ -2,6 +2,25 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [0.2.0] - 2026-12-17
+
+Fase 2: diseño general (dirección visual "Arcade nocturno").
+
+### Añadido
+
+- Paleta con tema oscuro (por defecto) y claro, definida en `src/app/globals.css`.
+- Tipografías Bricolage Grotesque (títulos) y DM Sans (texto).
+- Selector de tema con preferencia guardada en el navegador y sin parpadeo al cargar.
+- Cabecera, navegación superior (escritorio) e inferior (móvil) y página de inicio con los tres modos.
+- Fecha y cuenta atrás hasta el próximo desafío, según la hora de Panamá.
+- Páginas provisionales para los juegos, el calendario y las estadísticas.
+- Componentes compartidos: tarjeta de juego, chip, botones, iconos.
+
+### Cambiado
+
+- `colors` se eliminó de `src/config/app.ts`: la paleta vive solo en `globals.css`.
+- El registro de juegos incluye descripción y color de acento.
+
 ## [0.1.0] - 2026-12-17
 
 Fase 1: preparación del proyecto.

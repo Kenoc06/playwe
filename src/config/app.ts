@@ -1,7 +1,7 @@
 /**
  * Configuración central de la aplicación.
- * Para cambiar el nombre comercial, logotipo o colores, edita SOLO este archivo.
- * (Valores provisionales: la identidad visual se define en la Fase 2.)
+ * Para cambiar el nombre comercial, logotipo o descripción, edita SOLO este archivo.
+ * La paleta de colores vive en src/app/globals.css (bloques :root).
  */
 export const appConfig = {
   name: "Playwe",
@@ -10,9 +10,6 @@ export const appConfig = {
   timeZone: "America/Panama",
   logo: "/logos/logo.svg",
   icon: "/icons/icon.svg",
-  colors: {
-    primary: "#4f46e5",
-  },
 } as const;
 
 export type AppConfig = typeof appConfig;
