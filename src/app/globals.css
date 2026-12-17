@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+/*
+ * PALETA Y TEMAS: única fuente de verdad de los colores de Playwe.
+ * Para cambiar la identidad visual, edita SOLO los valores de estos dos bloques.
+ * Oscuro por defecto; el tema claro se activa con data-theme="light" en <html>.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #12102b;
+  --surface: #1d1a45;
+  --ink: #f3f0ff;
+  --mute: #b4aee0;
+  --line: #0a0818;
+  --c1: #8f7bff;
+  --c2: #3ee6b0;
+  --c3: #ffd23f;
+  --on-accent: #12102b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1ff;
+  --surface: #ffffff;
+  --ink: #1a1640;
+  --mute: #5b5690;
+  --line: #1a1640;
+  --c1: #a394ff;
+  --c2: #2fd6a3;
+  --c3: #ffc93c;
+  --on-accent: #1a1640;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-on-accent: var(--on-accent);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  --shadow-hard: 3px 3px 0 var(--line);
+  --shadow-hard-lg: 5px 5px 0 var(--line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
 }
