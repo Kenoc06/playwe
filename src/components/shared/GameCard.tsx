@@ -16,14 +16,14 @@ export function GameCard({ mode, tilt }: { mode: GameMode; tilt: "left" | "right
     <Link
       href={mode.href}
       className={cn(
-        "flex flex-1 items-center gap-4 rounded-[22px] border-2 border-line p-4 text-on-accent shadow-hard-lg transition-transform hover:-translate-y-1 active:translate-x-1 active:translate-y-1 active:shadow-none motion-reduce:transition-none md:flex-col md:items-start md:p-5",
+        "border-line text-on-accent shadow-hard-lg flex flex-1 items-center gap-4 rounded-[22px] border-2 p-4 transition-transform hover:-translate-y-1 active:translate-x-1 active:translate-y-1 active:shadow-none motion-reduce:transition-none md:flex-col md:items-start md:p-5",
         accent.card,
-        tilt === "left" ? "-rotate-[0.8deg]" : "rotate-[0.8deg]",
+        tilt === "left" ? "rotate-[-0.8deg]" : "rotate-[0.8deg]",
       )}
     >
       <span
         className={cn(
-          "grid size-16 shrink-0 place-items-center rounded-[18px] border-2 border-line bg-bg",
+          "border-line bg-bg grid size-16 shrink-0 place-items-center rounded-[18px] border-2",
           accent.icon,
         )}
       >

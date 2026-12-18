@@ -15,6 +15,10 @@
   --c1: #8f7bff;
   --c2: #3ee6b0;
   --c3: #ffd23f;
+  --surface-2: #272358;
+  --correct: #3ee6b0;
+  --present: #ffd23f;
+  --absent: #3a3668;
   --on-accent: #12102b;
 }
 
@@ -28,6 +32,10 @@
   --c1: #a394ff;
   --c2: #2fd6a3;
   --c3: #ffc93c;
+  --surface-2: #e8e3ff;
+  --correct: #2fd6a3;
+  --present: #ffc93c;
+  --absent: #cfc9ee;
   --on-accent: #1a1640;
 }
 
@@ -40,6 +48,10 @@
   --color-c1: var(--c1);
   --color-c2: var(--c2);
   --color-c3: var(--c3);
+  --color-surface-2: var(--surface-2);
+  --color-correct: var(--correct);
+  --color-present: var(--present);
+  --color-absent: var(--absent);
   --color-on-accent: var(--on-accent);
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
