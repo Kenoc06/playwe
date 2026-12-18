@@ -4,9 +4,11 @@ import { isValidChallengeDate } from "@/lib/date/panama";
 import { createClient } from "@/lib/supabase/server";
 import {
   characterNameRowSchema,
+  characterSheetSchema,
   guessResultSchema,
   type CharacterGuessResult,
   type CharacterName,
+  type CharacterSheet,
 } from "@/schemas/character";
 
 /** null si no se pudo cargar. */
@@ -41,4 +43,15 @@ export async function compareDailyGuess(date: string, characterId: string): Prom
   if (data === null) return { status: "empty" };
   const parsed = guessResultSchema.safeParse(data);
   return parsed.success ? { status: "ok", result: parsed.data } : { status: "error" };
+}
+
+/** null si el personaje no existe o no se pudo cargar. */
+export async function getCharacterSheet(characterId: string): Promise<CharacterSheet | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_character_sheet", {
+    p_character_id: characterId,
+  });
+  if (error || data === null) return null;
+  const parsed = characterSheetSchema.safeParse(data);
+  return parsed.success ? parsed.data : null;
 }

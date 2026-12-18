@@ -1,18 +1,28 @@
 "use server";
 
-import { guessInputSchema, type CharacterGuessResult } from "@/schemas/character";
-import { compareDailyGuess } from "@/services/character-service";
+import {
+  guessInputSchema,
+  type CharacterGuessResult,
+  type CharacterSheet,
+} from "@/schemas/character";
+import { compareDailyGuess, getCharacterSheet } from "@/services/character-service";
 
 export type GuessResponse =
-  { ok: true; result: CharacterGuessResult } | { ok: false; message: string };
+  | { ok: true; result: CharacterGuessResult; sheet: CharacterSheet | null }
+  | { ok: false; message: string };
 
 export async function guessDailyCharacter(input: unknown): Promise<GuessResponse> {
   const parsed = guessInputSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, message: "Selecciona un personaje de la lista." };
   }
+
   const outcome = await compareDailyGuess(parsed.data.date, parsed.data.characterId);
-  if (outcome.status === "ok") return { ok: true, result: outcome.result };
+  if (outcome.status === "ok") {
+    // La ficha solo se entrega cuando el intento es el personaje correcto.
+    const sheet = outcome.result.correct ? await getCharacterSheet(outcome.result.id) : null;
+    return { ok: true, result: outcome.result, sheet };
+  }
   return {
     ok: false,
     message:

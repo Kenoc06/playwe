@@ -19,3 +19,7 @@
 - La comparación de Character Dle se hace en la base de datos (`compare_daily_character_guess`):
   el navegador solo recibe los colores y nunca el personaje del día. Los visitantes no pueden
   ejecutar la función interna `character_comparison`.
+
+- Character Dle (diario): el progreso, el cronómetro y la ficha se guardan en el navegador por fecha
+  (`playwe:v1:character:<fecha>`). El tiempo se calcula con la hora del primer intento, por lo que
+  sigue corriendo aunque se cierre la página. La ficha se entrega con el acierto.

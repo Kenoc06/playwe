@@ -33,7 +33,7 @@ export function GuessRow({ result, number }: { result: CharacterGuessResult; num
             <p className="pr-5 text-[11px] font-bold tracking-wide uppercase opacity-80">
               {tag.name}
             </p>
-            <p className="text-sm font-bold break-words">{tag.values.join(", ")}</p>
+            <p className="text-sm font-bold wrap-break-word">{tag.values.join(", ")}</p>
             <span aria-hidden="true" className="absolute top-1.5 right-2 text-xs font-extrabold">
               {STATUS_SYMBOL[tag.status]}
             </span>
