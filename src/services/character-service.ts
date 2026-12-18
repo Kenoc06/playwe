@@ -1,0 +1,44 @@
+import "server-only";
+import { z } from "zod";
+import { isValidChallengeDate } from "@/lib/date/panama";
+import { createClient } from "@/lib/supabase/server";
+import {
+  characterNameRowSchema,
+  guessResultSchema,
+  type CharacterGuessResult,
+  type CharacterName,
+} from "@/schemas/character";
+
+/** null si no se pudo cargar. */
+export async function getCharacterNames(): Promise<CharacterName[] | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_character_names");
+  if (error) return null;
+  const parsed = z.array(characterNameRowSchema).safeParse(data ?? []);
+  return parsed.success ? parsed.data : null;
+}
+
+/** null si no se pudo comprobar. */
+export async function hasDailyCharacter(date: string): Promise<boolean | null> {
+  if (!isValidChallengeDate(date)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("daily_character_exists", { p_date: date });
+  if (error || typeof data !== "boolean") return null;
+  return data;
+}
+
+export type GuessOutcome =
+  { status: "ok"; result: CharacterGuessResult } | { status: "empty" } | { status: "error" };
+
+export async function compareDailyGuess(date: string, characterId: string): Promise<GuessOutcome> {
+  if (!isValidChallengeDate(date)) return { status: "error" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("compare_daily_character_guess", {
+    p_date: date,
+    p_guess_id: characterId,
+  });
+  if (error) return { status: "error" };
+  if (data === null) return { status: "empty" };
+  const parsed = guessResultSchema.safeParse(data);
+  return parsed.success ? { status: "ok", result: parsed.data } : { status: "error" };
+}

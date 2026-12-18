@@ -187,7 +187,7 @@ export function WordGame({
         disabled={!playing}
       />
 
-            <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {playing ? null : (
           <button
             type="button"

@@ -15,3 +15,7 @@
   forma según el género del personaje; la comparación usa siempre el valor oficial (Profeta = Profetisa).
 - `characters.name_info` guarda nombres alternativos o el significado del nombre; no se compara.
 - Las listas cerradas se pueden editar más adelante desde el panel administrativo.
+
+- La comparación de Character Dle se hace en la base de datos (`compare_daily_character_guess`):
+  el navegador solo recibe los colores y nunca el personaje del día. Los visitantes no pueden
+  ejecutar la función interna `character_comparison`.

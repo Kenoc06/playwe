@@ -28,7 +28,7 @@ export function PublishScore({ date, attempts, completionMs }: PublishScoreProps
 
   if (published) {
     return (
-      <p className="rounded-2xl border-2 border-line bg-surface-2 px-4 py-3 text-sm">
+      <p className="border-line bg-surface-2 rounded-2xl border-2 px-4 py-3 text-sm">
         Tu resultado ya está publicado como <strong>{published}</strong>.
       </p>
     );
@@ -63,7 +63,7 @@ export function PublishScore({ date, attempts, completionMs }: PublishScoreProps
         value={name}
         onChange={(event) => setName(event.target.value)}
         placeholder="Entre 3 y 20 caracteres"
-        className="rounded-xl border-2 border-line bg-surface px-3 py-2 text-ink placeholder:text-mute"
+        className="border-line bg-surface text-ink placeholder:text-mute rounded-xl border-2 px-3 py-2"
       />
       {error ? (
         <p role="alert" className="text-sm font-bold">
