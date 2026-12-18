@@ -55,7 +55,7 @@ export function WordResult({ answer, meaning, guesses, elapsedMs }: WordResultPr
             {guess.statuses.map((status, col) => (
               <span
                 key={col}
-                className={cn("border-line size-4 rounded-[4px] border", DOT_CLASS[status])}
+                className={cn("border-line size-4 rounded-sm border", DOT_CLASS[status])}
               />
             ))}
           </div>

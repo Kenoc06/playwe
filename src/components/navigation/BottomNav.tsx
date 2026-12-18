@@ -25,7 +25,7 @@ export function BottomNav() {
           BAR_HEIGHT,
         )}
       >
-        <ul className="flex h-[76px] items-center gap-2">
+        <ul className="flex h-19 items-center gap-2">
           {NAV_ITEMS.filter((item) => item.inBottomBar).map((item) => {
             const active = isNavActive(pathname, item.href);
             return (
@@ -34,7 +34,7 @@ export function BottomNav() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-xs font-bold",
+                    "flex h-13.5 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 text-xs font-bold",
                     active ? "border-line bg-c1 text-on-accent" : "text-mute border-transparent",
                   )}
                 >
