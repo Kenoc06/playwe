@@ -9,3 +9,9 @@
   - Rojo: no coincide ninguno.
 - Todas las etiquetas comparables viven en `character_tag_values`, con listas cerradas en
   `character_tag_options`. Una clave foránea compuesta impide valores fuera de la lista.
+
+- "Relaciones" no es comparable (`character_tags.is_comparable = false`): se guarda y se muestra en la ficha.
+- Cada valor puede tener forma femenina (`character_tag_options.feminine_value`). La interfaz muestra la
+  forma según el género del personaje; la comparación usa siempre el valor oficial (Profeta = Profetisa).
+- `characters.name_info` guarda nombres alternativos o el significado del nombre; no se compara.
+- Las listas cerradas se pueden editar más adelante desde el panel administrativo.
