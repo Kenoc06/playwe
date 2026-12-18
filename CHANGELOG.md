@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## 0.3.0
+
+- Adivina la palabra: tablero, teclado en pantalla y físico, pista al quinto intento, cronómetro.
+- Guardado local por fecha, con aviso si el navegador no permite guardar.
+- Ventana final con palabra, significado, intentos y tiempo.
+- Leaderboard diario con publicación voluntaria y borrado automático a los 7 días.
+
 ## [0.2.0] - 2026-12-17
 
 Fase 2: diseño general (dirección visual "Arcade nocturno").

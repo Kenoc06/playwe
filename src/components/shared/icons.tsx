@@ -123,3 +123,29 @@ export function NavIcon({ id, ...props }: IconProps & { id: string }) {
   const Icon = NAV_ICONS[id] ?? WordIcon;
   return <Icon {...props} />;
 }
+
+export function LockIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </Svg>
+  );
+}
+
+export function BulbIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
+    </Svg>
+  );
+}
+
+export function BackspaceIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" />
+      <path d="M12 9l5 6M17 9l-5 6" />
+    </Svg>
+  );
+}
