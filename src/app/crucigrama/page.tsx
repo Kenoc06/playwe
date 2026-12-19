@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/shared/ComingSoon";
+import { connection } from "next/server";
+import { CrosswordScreen } from "@/components/games/CrosswordScreen";
+import { getChallengeDate } from "@/lib/date/panama";
 
 export const metadata: Metadata = { title: "Crucigrama" };
 
-export default function CrosswordPage() {
-  return <ComingSoon title="Crucigrama" description="Este juego estará disponible muy pronto." />;
+export default async function CrosswordPage() {
+  await connection();
+  const today = getChallengeDate();
+  return <CrosswordScreen date={today} today={today} />;
 }

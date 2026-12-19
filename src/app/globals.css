@@ -74,3 +74,43 @@
     outline-offset: 3px;
   }
 }
+
+@keyframes cell-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 3px var(--c3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-16px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(190px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.cell-celebrate {
+  animation: cell-pop 0.55s ease-out both;
+  z-index: 1;
+}
+
+.confetti-piece {
+  animation: confetti-fall 1.4s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-celebrate,
+  .confetti-piece {
+    animation: none;
+  }
+}

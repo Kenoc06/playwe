@@ -8,6 +8,7 @@ Plantillas en `supabase/seed/templates/`:
 4. `04_assign_daily_character.sql`: asignar el personaje del día, incluso de fechas futuras.
 
 Reglas:
+
 - Se ejecutan en el SQL Editor de Supabase. Primero en `playwe-dev`; en `playwe-prod` solo contenido aprobado.
 - No cambies la palabra ni el personaje de hoy o de fechas pasadas.
 - Todo es idempotente: repetir un script no duplica datos.
