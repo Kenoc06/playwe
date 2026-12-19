@@ -2,12 +2,13 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { LetterKeyboard } from "@/components/keyboard/LetterKeyboard";
+import { Dialog } from "@/components/modals/Dialog";
 import { Chip } from "@/components/shared/Chip";
 import { ClockIcon } from "@/components/shared/icons";
 import { useNow } from "@/hooks/use-now";
 import { formatChallengeDateLabel, formatElapsed } from "@/lib/date/format";
 import { isStorageAvailable, readRaw, subscribeToStore, writeRaw } from "@/lib/storage/local-store";
-import { buildBoardModel } from "@/modules/crossword-game/board-model";
+import { buildBoardModel, entryAnswer } from "@/modules/crossword-game/board-model";
 import {
   createInitialState,
   currentEntry,
@@ -27,8 +28,11 @@ import {
 import type { CrosswordPuzzle } from "@/schemas/crossword";
 import { ClueList } from "./crossword/ClueList";
 import { CrosswordGrid } from "./crossword/CrosswordGrid";
+import { CrosswordResult } from "./crossword/CrosswordResult";
 
 const noopSubscribe = () => () => {};
+
+const NO_CELEBRATION: ReadonlyMap<string, number> = new Map();
 
 const ARROWS: Record<string, Direction> = {
   ArrowUp: "up",
@@ -40,7 +44,13 @@ const ARROWS: Record<string, Direction> = {
 const toolButtonClass =
   "border-line bg-surface text-ink shadow-hard rounded-xl border-2 px-3 py-2 text-sm font-bold active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 
-export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
+export function CrosswordGame({
+  puzzle,
+  isPast = false,
+}: {
+  puzzle: CrosswordPuzzle;
+  isPast?: boolean;
+}) {
   const model = useMemo(() => buildBoardModel(puzzle), [puzzle]);
   const storageKey = progressStorageKey(puzzle.challengeDate);
 
@@ -61,9 +71,15 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
   const cursor = movedCursor ?? initialCursor;
 
   const [message, setMessage] = useState<string | null>(null);
+  const [celebrating, setCelebrating] = useState(NO_CELEBRATION);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [confetti, setConfetti] = useState(false);
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dialogTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const finished = progress.finishedAt !== null;
+  const dateLabel = formatChallengeDateLabel(puzzle.challengeDate);
 
   function showMessage(text: string) {
     setMessage(text);
@@ -71,13 +87,30 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
     messageTimer.current = setTimeout(() => setMessage(null), 2000);
   }
 
+  function celebrate(entryIds: readonly string[]) {
+    const delays = new Map<string, number>();
+    for (const id of entryIds) {
+      (model.entryCells.get(id) ?? []).forEach((key, index) => delays.set(key, index * 70));
+    }
+    setCelebrating(delays);
+    if (celebrateTimer.current) clearTimeout(celebrateTimer.current);
+    celebrateTimer.current = setTimeout(() => setCelebrating(NO_CELEBRATION), 1400);
+  }
+
   function dispatch(action: GameAction) {
     const next = reduceGame(model, { progress, cursor, justCompleted: [] }, action);
     if (next.progress !== progress) writeRaw(storageKey, serializeProgress(next.progress));
     setMovedCursor(next.cursor);
 
+    if (next.justCompleted.length > 0) celebrate(next.justCompleted);
+
     if (next.progress.finishedAt !== null && progress.finishedAt === null) {
       showMessage("¡Crucigrama completado!");
+      // Una pausa breve para ver la última palabra antes de abrir la ventana final.
+      dialogTimer.current = setTimeout(() => {
+        setDialogOpen(true);
+        setConfetti(true);
+      }, 900);
     } else if (next.justCompleted.length > 0) {
       showMessage("¡Palabra correcta!");
     }
@@ -124,7 +157,9 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
 
   useEffect(() => {
     return () => {
-      if (messageTimer.current) clearTimeout(messageTimer.current);
+      for (const timer of [messageTimer, celebrateTimer, dialogTimer]) {
+        if (timer.current) clearTimeout(timer.current);
+      }
     };
   }, []);
 
@@ -141,6 +176,18 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
     () => new Set(progress.completedEntryIds),
     [progress.completedEntryIds],
   );
+  const answers = useMemo(
+    () =>
+      model.entries.map((entry) => ({
+        id: entry.id,
+        number: entry.number,
+        orientation: entry.orientation,
+        answer: entryAnswer(model, entry.id),
+        clue: entry.clue,
+        reference: entry.reference,
+      })),
+    [model],
+  );
 
   const elapsed = elapsedMs(progress, now?.getTime() ?? progress.startedAt ?? 0);
 
@@ -150,9 +197,7 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
         <h1 className="font-display text-[26px] leading-tight font-extrabold md:text-4xl">
           Crucigrama
         </h1>
-        <p className="text-mute text-sm font-medium">
-          {formatChallengeDateLabel(puzzle.challengeDate)}
-        </p>
+        <p className="text-mute text-sm font-medium">{dateLabel}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -165,6 +210,7 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
             <span className="tabular-nums">{formatElapsed(elapsed)}</span>
           </Chip>
         ) : null}
+        {isPast ? <Chip>Fecha anterior · no afecta tu racha</Chip> : null}
       </div>
 
       {canSave ? null : (
@@ -182,9 +228,19 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
       </p>
 
       {finished ? (
-        <p className="border-line bg-correct text-on-accent shadow-hard rounded-2xl border-2 px-4 py-3 text-center font-bold">
-          ¡Crucigrama completado en {formatElapsed(elapsed)}!
-        </p>
+        <div className="border-line bg-correct text-on-accent shadow-hard flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 font-bold">
+          <span>¡Completado en {formatElapsed(elapsed)}!</span>
+          <button
+            type="button"
+            className={toolButtonClass}
+            onClick={() => {
+              setConfetti(false);
+              setDialogOpen(true);
+            }}
+          >
+            Ver resultado
+          </button>
+        </div>
       ) : null}
 
       <div className="border-line bg-surface min-h-16 rounded-2xl border-2 px-3 py-2">
@@ -206,32 +262,35 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
         cursor={cursor}
         activeKeys={activeKeys}
         lockedKeys={lockedKeys}
+        celebrating={celebrating}
         onSelectCell={(row, column) => dispatch({ type: "select-cell", row, column })}
       />
 
-      <div className="flex flex-wrap justify-center gap-2">
-        <button
-          type="button"
-          className={toolButtonClass}
-          onClick={() => dispatch({ type: "jump", step: -1 })}
-        >
-          ← Pista anterior
-        </button>
-        <button
-          type="button"
-          className={toolButtonClass}
-          onClick={() => dispatch({ type: "toggle-orientation" })}
-        >
-          Cambiar dirección
-        </button>
-        <button
-          type="button"
-          className={toolButtonClass}
-          onClick={() => dispatch({ type: "jump", step: 1 })}
-        >
-          Pista siguiente →
-        </button>
-      </div>
+      {finished ? null : (
+        <div className="flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            className={toolButtonClass}
+            onClick={() => dispatch({ type: "jump", step: -1 })}
+          >
+            ← Pista anterior
+          </button>
+          <button
+            type="button"
+            className={toolButtonClass}
+            onClick={() => dispatch({ type: "toggle-orientation" })}
+          >
+            Cambiar dirección
+          </button>
+          <button
+            type="button"
+            className={toolButtonClass}
+            onClick={() => dispatch({ type: "jump", step: 1 })}
+          >
+            Pista siguiente →
+          </button>
+        </div>
+      )}
 
       <LetterKeyboard states={{}} onKey={handleKey} disabled={finished} hideEnter />
 
@@ -243,6 +302,22 @@ export function CrosswordGame({ puzzle }: { puzzle: CrosswordPuzzle }) {
           onSelectEntry={(entryId) => dispatch({ type: "select-entry", entryId })}
         />
       </div>
+
+      <Dialog
+        open={dialogOpen && finished}
+        onClose={() => {
+          setDialogOpen(false);
+          setConfetti(false);
+        }}
+        title="¡Felicidades!"
+      >
+        <CrosswordResult
+          dateLabel={dateLabel}
+          elapsedMs={elapsed}
+          answers={answers}
+          confetti={confetti}
+        />
+      </Dialog>
     </div>
   );
 }

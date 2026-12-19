@@ -76,3 +76,19 @@ export function elapsedMs(progress: CrosswordProgress, now: number): number {
   const end = progress.finishedAt ?? now;
   return Math.max(0, end - progress.startedAt);
 }
+
+export type ProgressSummary = "done" | "started" | "new";
+
+/** Resumen ligero del guardado local, sin necesitar el tablero (sirve para el historial). */
+export function summarizeProgress(raw: string | null): ProgressSummary {
+  if (!raw) return "new";
+  try {
+    const parsed = storedSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return "new";
+    if (parsed.data.finishedAt !== null) return "done";
+    const started = parsed.data.startedAt !== null || Object.keys(parsed.data.letters).length > 0;
+    return started ? "started" : "new";
+  } catch {
+    return "new";
+  }
+}

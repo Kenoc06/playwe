@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## 0.5.0
+
+- Crucigrama: generador automático de tableros (6 o 7 palabras, conectado, con el mayor número de cruces posible) y script `npm run crossword:generate` que produce el SQL.
+- Tablero con teclado en pantalla y físico, flechas, cambio de dirección, saltos entre pistas y cronómetro que sigue corriendo.
+- Comprobación automática: las palabras correctas se bloquean, con animación breve; las incorrectas siguen editables.
+- Ventana final con tiempo y respuestas, y guardado local por fecha.
+- Historial de crucigramas anteriores en `/crucigrama/[fecha]`.
+
 ## 0.4.0
 
 - Character Dle: búsqueda con autocompletado (incluye nombres alternativos), comparación en tres colores

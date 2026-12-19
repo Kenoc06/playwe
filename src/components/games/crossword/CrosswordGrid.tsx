@@ -10,6 +10,8 @@ interface CrosswordGridProps {
   activeKeys: ReadonlySet<string>;
   /** Casillas de palabras ya resueltas */
   lockedKeys: ReadonlySet<string>;
+  /** Casilla -> retraso (ms) de la animación de palabra correcta */
+  celebrating: ReadonlyMap<string, number>;
   onSelectCell: (row: number, column: number) => void;
 }
 
@@ -19,6 +21,7 @@ export function CrosswordGrid({
   cursor,
   activeKeys,
   lockedKeys,
+  celebrating,
   onSelectCell,
 }: CrosswordGridProps) {
   const items = [];
@@ -42,6 +45,7 @@ export function CrosswordGrid({
           : activeKeys.has(key)
             ? "bg-surface-2 text-ink"
             : "bg-surface text-ink";
+      const delay = celebrating.get(key);
 
       items.push(
         <button
@@ -52,10 +56,13 @@ export function CrosswordGrid({
           aria-label={`Fila ${row + 1}, columna ${column + 1}${
             cell.number ? `, pista ${cell.number}` : ""
           }${letter ? `, letra ${letter}` : ", vacía"}`}
-          className={`focus-visible:outline-c2 relative flex aspect-square items-center justify-center text-base font-bold uppercase select-none focus-visible:outline-2 sm:text-xl ${tone}`}
+          style={delay === undefined ? undefined : { animationDelay: `${delay}ms` }}
+          className={`focus-visible:outline-c2 relative flex aspect-square items-center justify-center text-base font-bold uppercase select-none focus-visible:outline-2 sm:text-xl ${tone} ${
+            delay === undefined ? "" : "cell-celebrate"
+          }`}
         >
           {cell.number !== null && (
-            <span className="absolute top-0 left-[2px] text-[9px] leading-tight font-semibold opacity-70">
+            <span className="absolute top-0 left-0.5 text-[9px] leading-tight font-semibold opacity-70">
               {cell.number}
             </span>
           )}
@@ -69,7 +76,7 @@ export function CrosswordGrid({
     <div
       role="group"
       aria-label="Crucigrama"
-      className="border-line bg-line mx-auto grid w-full max-w-[34rem] gap-[2px] border-2 p-[2px]"
+      className="border-line bg-line mx-auto grid w-full max-w-136 gap-0.5 border-2 p-0.5"
       style={{ gridTemplateColumns: `repeat(${model.width}, minmax(0, 1fr))` }}
     >
       {items}

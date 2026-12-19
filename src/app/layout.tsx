@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BottomNav } from "@/components/navigation/BottomNav";
 import { appConfig } from "@/config/app";
 import { themeInitScript } from "@/lib/theme";
+import { Suspense } from "react";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -45,7 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Saltar al contenido
         </a>
-        <SiteHeader />
+        <Suspense fallback={<div aria-hidden="true" className="h-16" />}>
+          <SiteHeader />
+        </Suspense>
         <main
           id="contenido"
           tabIndex={-1}
@@ -53,7 +56,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
-        <BottomNav />
+        <Suspense fallback={null}>
+          <BottomNav />
+        </Suspense>
       </body>
     </html>
   );

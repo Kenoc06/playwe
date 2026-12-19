@@ -90,3 +90,10 @@ export function isEntryCorrect(
     return solution !== undefined && solution !== "" && letters[key] === solution;
   });
 }
+
+/** Respuesta de una entrada, leída de las soluciones del tablero. */
+export function entryAnswer(model: BoardModel, entryId: string): string {
+  return (model.entryCells.get(entryId) ?? [])
+    .map((key) => model.cells.get(key)?.solution ?? "")
+    .join("");
+}

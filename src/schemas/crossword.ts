@@ -29,3 +29,7 @@ export const crosswordPuzzleSchema = z
 
 export type PuzzleEntry = z.infer<typeof puzzleEntrySchema>;
 export type CrosswordPuzzle = z.infer<typeof crosswordPuzzleSchema>;
+
+export const crosswordDatesSchema = z
+  .array(z.object({ challenge_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }))
+  .transform((rows) => rows.map((row) => row.challenge_date));
