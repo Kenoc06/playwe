@@ -6,7 +6,7 @@ import {
   type CharacterSheet,
 } from "@/schemas/character";
 
-const savedGameSchema = z.object({
+export const savedCharacterGameSchema = z.object({
   v: z.literal(1),
   guesses: z.array(guessResultSchema),
   status: z.enum(["playing", "won"]),
@@ -15,7 +15,7 @@ const savedGameSchema = z.object({
   sheet: characterSheetSchema.nullable(),
 });
 
-export type SavedCharacterGame = z.infer<typeof savedGameSchema>;
+export type SavedCharacterGame = z.infer<typeof savedCharacterGameSchema>;
 
 export const EMPTY_CHARACTER_GAME: SavedCharacterGame = {
   v: 1,
@@ -31,11 +31,16 @@ export function characterGameKey(date: string): string {
   return `playwe:v1:character:${date}`;
 }
 
+/** Guarda el nombre con el que ya se publicó el resultado de esa fecha. */
+export function characterPublishedKey(date: string): string {
+  return `playwe:v1:character-published:${date}`;
+}
+
 /** Devuelve null si el dato está dañado o es de otra versión. */
 export function loadCharacterGame(raw: string | null): SavedCharacterGame | null {
   if (!raw) return null;
   try {
-    const parsed = savedGameSchema.safeParse(JSON.parse(raw));
+    const parsed = savedCharacterGameSchema.safeParse(JSON.parse(raw));
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
@@ -66,4 +71,10 @@ export function recordGuess(
     finishedAt: won ? times.receivedAt : null,
     sheet: won ? sheet : null,
   };
+}
+
+/** Tiempo transcurrido: corre desde el primer intento y se detiene al acertar. */
+export function getElapsedMs(game: SavedCharacterGame, nowMs: number | null): number {
+  if (game.startedAt === null) return 0;
+  return Math.max(0, (game.finishedAt ?? nowMs ?? game.startedAt) - game.startedAt);
 }

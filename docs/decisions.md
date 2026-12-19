@@ -23,3 +23,9 @@
 - Character Dle (diario): el progreso, el cronómetro y la ficha se guardan en el navegador por fecha
   (`playwe:v1:character:<fecha>`). El tiempo se calcula con la hora del primer intento, por lo que
   sigue corriendo aunque se cierre la página. La ficha se entrega con el acierto.
+
+- Character Dle aleatorio: el servidor elige el personaje (`get_random_character_id`), evitando repetir el
+  anterior si hay más de uno. La partida se guarda en `playwe:v1:character-random`. No tiene
+  leaderboard ni afecta la racha.
+- Leaderboard de Character Dle: mismas tablas, funciones y limpieza de 7 días que Adivina la palabra
+  (`game_mode = 'character'`). Solo se puede publicar el desafío de hoy o de ayer.

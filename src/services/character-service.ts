@@ -55,3 +55,26 @@ export async function getCharacterSheet(characterId: string): Promise<CharacterS
   const parsed = characterSheetSchema.safeParse(data);
   return parsed.success ? parsed.data : null;
 }
+
+/** null si no se pudo elegir un personaje. */
+export async function getRandomCharacterId(excludeId: string | null): Promise<string | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_random_character_id", {
+    p_exclude_id: excludeId,
+  });
+  if (error || typeof data !== "string") return null;
+  return data;
+}
+
+/** Compara un intento con un personaje objetivo concreto (modo aleatorio). */
+export async function compareGuess(targetId: string, characterId: string): Promise<GuessOutcome> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("compare_character_guess", {
+    p_guess_id: characterId,
+    p_target_id: targetId,
+  });
+  if (error) return { status: "error" };
+  if (data === null) return { status: "empty" };
+  const parsed = guessResultSchema.safeParse(data);
+  return parsed.success ? { status: "ok", result: parsed.data } : { status: "error" };
+}

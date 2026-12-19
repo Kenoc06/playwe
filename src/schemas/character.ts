@@ -50,3 +50,12 @@ export const characterSheetSchema = z.object({
 });
 
 export type CharacterSheet = z.infer<typeof characterSheetSchema>;
+
+export const startRandomInputSchema = z.object({
+  excludeId: z.string().uuid().nullable(),
+});
+
+export const randomGuessInputSchema = z.object({
+  targetId: z.string().uuid(),
+  characterId: z.string().uuid(),
+});

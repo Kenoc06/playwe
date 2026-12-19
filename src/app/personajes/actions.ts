@@ -6,6 +6,7 @@ import {
   type CharacterSheet,
 } from "@/schemas/character";
 import { compareDailyGuess, getCharacterSheet } from "@/services/character-service";
+import { publishScoreFromInput } from "@/services/leaderboard-service";
 
 export type GuessResponse =
   | { ok: true; result: CharacterGuessResult; sheet: CharacterSheet | null }
@@ -30,4 +31,8 @@ export async function guessDailyCharacter(input: unknown): Promise<GuessResponse
         ? "Este desafío no está disponible."
         : "No se pudo comprobar el intento. Inténtalo de nuevo.",
   };
+}
+
+export async function publishCharacterScore(input: unknown) {
+  return publishScoreFromInput("character", input);
 }
