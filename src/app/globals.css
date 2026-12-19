@@ -19,6 +19,7 @@
   --correct: #3ee6b0;
   --present: #ffd23f;
   --absent: #3a3668;
+  --miss: #ff5d7a;
   --on-accent: #12102b;
 }
 
@@ -36,6 +37,7 @@
   --correct: #2fd6a3;
   --present: #ffc93c;
   --absent: #cfc9ee;
+  --miss: #ff6b86;
   --on-accent: #1a1640;
 }
 
@@ -52,6 +54,7 @@
   --color-correct: var(--correct);
   --color-present: var(--present);
   --color-absent: var(--absent);
+  --color-miss: var(--miss);
   --color-on-accent: var(--on-accent);
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;

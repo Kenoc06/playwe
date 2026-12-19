@@ -27,3 +27,5 @@ export const leaderboardRowSchema = z
   }));
 
 export type LeaderboardRow = z.output<typeof leaderboardRowSchema>;
+
+export type PublishResult = { ok: true } | { ok: false; message: string };
