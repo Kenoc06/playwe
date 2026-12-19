@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## 0.4.0
+
+- Character Dle: búsqueda con autocompletado (incluye nombres alternativos), comparación en tres colores
+  hecha en el servidor, intentos ilimitados, cronómetro que sigue corriendo, guardado local y ficha bíblica.
+- Personaje aleatorio, sin leaderboard y sin repetición consecutiva.
+- Leaderboard diario de Character Dle con borrado automático a los 7 días.
+- Etiquetas con listas cerradas y formas femeninas (Profeta/Profetisa); "Cualidad" reemplaza a "Función".
+- Plantillas SQL para agregar contenido y asignar desafíos diarios.
+
 ## 0.3.0
 
 - Adivina la palabra: tablero, teclado en pantalla y físico, pista al quinto intento, cronómetro.

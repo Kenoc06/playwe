@@ -21,6 +21,7 @@ import {
   EMPTY_SAVED_GAME,
   loadSavedGame,
   wordGameKey,
+  wordPublishedKey,
   type SavedWordGame,
 } from "@/modules/word-game/saved-game";
 import type { DailyWord } from "@/schemas/word";
@@ -31,6 +32,8 @@ import { WordResult } from "./WordResult";
 import type { LeaderboardRow } from "@/schemas/leaderboard";
 import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
+
+import { publishWordScore } from "@/app/palabra/actions";
 
 const noopSubscribe = () => () => {};
 
@@ -187,7 +190,7 @@ export function WordGame({
         disabled={!playing}
       />
 
-            <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {playing ? null : (
           <button
             type="button"
@@ -223,6 +226,8 @@ export function WordGame({
               date={challenge.date}
               attempts={game.guesses.length}
               completionMs={elapsedMs}
+              storageKey={wordPublishedKey(challenge.date)}
+              onPublish={publishWordScore}
             />
           ) : null}
         </div>

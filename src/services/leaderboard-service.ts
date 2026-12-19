@@ -2,7 +2,9 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import {
   leaderboardRowSchema,
+  publishScoreSchema,
   type LeaderboardRow,
+  type PublishResult,
   type PublishScoreInput,
 } from "@/schemas/leaderboard";
 import { z } from "zod";
@@ -34,4 +36,22 @@ export async function getLeaderboard(
   if (error) return null;
   const parsed = z.array(leaderboardRowSchema).safeParse(data ?? []);
   return parsed.success ? parsed.data : null;
+}
+
+/** Valida los datos recibidos del navegador y publica el resultado. */
+export async function publishScoreFromInput(
+  mode: GameModeId,
+  input: unknown,
+): Promise<PublishResult> {
+  const parsed = publishScoreSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: "El nombre debe tener entre 3 y 20 caracteres: letras, números, espacios, _ . o -",
+    };
+  }
+  const saved = await publishScore(mode, parsed.data);
+  return saved
+    ? { ok: true }
+    : { ok: false, message: "No se pudo publicar. Inténtalo de nuevo más tarde." };
 }
