@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## 0.6.0
+
+- Calendario general (`/calendario`): mes navegable con el estado de los tres modos en cada día y acceso a cualquier fecha con desafío publicado.
+- Palabra y personajes se pueden jugar en fechas anteriores (`/palabra/[fecha]`, `/personajes/[fecha]`), sin clasificación ni publicación de puntuación.
+- Estadísticas (`/estadisticas`): jugadas, victorias, derrotas, porcentaje de victorias, mejores resultados, promedios, distribución de intentos de la palabra, victorias seguidas e historial reciente.
+- Racha diaria: exige ganar los tres desafíos el mismo día (hora de Panamá); las fechas anteriores no cuentan. También se muestra en el inicio, junto al avance de hoy.
+- Almacenamiento local versionado (`playwe:storage-version`) con migraciones atómicas: si una falla, los datos quedan intactos.
+- Aviso de almacenamiento no disponible también en el calendario.
+- Migración SQL `20261219220000_challenge_dates.sql`: funciones `get_word_dates` y `get_character_dates`.
+
 ## 0.5.0
 
 - Crucigrama: generador automático de tableros (6 o 7 palabras, conectado, con el mayor número de cruces posible) y script `npm run crossword:generate` que produce el SQL.

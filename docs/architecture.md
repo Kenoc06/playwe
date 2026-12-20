@@ -20,7 +20,7 @@
 
 ## Módulos previstos
 
-`word-game`, `character-game`, `crossword-game`, `statistics` y `leaderboards`, más `core` para lo compartido. El panel administrativo se añadirá en la Fase 7.
+`word-game`, `character-game`, `crossword-game`, `calendar` y `statistics` (reglas del calendario, estadísticas y racha, sin depender de React). Los leaderboards viven en `src/services/leaderboard-service.ts`. El panel administrativo se añadirá en la Fase 7.
 
 ## Configuración central
 
@@ -38,6 +38,10 @@
 ## Fechas y zona horaria
 
 El desafío del día se calcula siempre con la hora de `America/Panama` (`src/lib/date/panama.ts`), nunca con la fecha del navegador. Las fechas se manejan como cadenas `YYYY-MM-DD`. Las pruebas cubren el cambio de día a medianoche de Panamá, el cambio de año y los años bisiestos.
+
+## Almacenamiento local
+
+El progreso se guarda en `localStorage`, con versión y migraciones. Ver [almacenamiento local](local-storage.md).
 
 ## Supabase y seguridad
 

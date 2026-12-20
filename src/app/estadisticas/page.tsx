@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/shared/ComingSoon";
+import { StatsView } from "@/components/stats/StatsView";
 
 export const metadata: Metadata = { title: "Estadísticas" };
 
 export default function StatsPage() {
-  return (
-    <ComingSoon title="Estadísticas" description="Aquí verás tus estadísticas y tu racha diaria." />
-  );
+  return <StatsView />;
 }
