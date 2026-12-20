@@ -2,9 +2,9 @@
 
 Plataforma web de minijuegos bíblicos diarios. El nombre es provisional y se cambia desde `src/config/app.ts`.
 
-**Estado:** Fase 2 (diseño general) en revisión. Aún no hay juegos.
+**Estado:** Fases 1 a 6 completas: los tres modos, calendario, estadísticas y racha. Falta el panel administrativo (Fase 7).
 
-## Modos de juego previstos
+## Modos de juego
 
 1. **Adivina la palabra**: palabra bíblica diaria, estilo Wordle.
 2. **Character Dle**: adivinar un personaje bíblico comparando características.
@@ -61,15 +61,16 @@ La aplicación queda en <http://localhost:3000>.
 
 ## Scripts
 
-| Comando            | Qué hace                                              |
-| ------------------ | ----------------------------------------------------- |
-| `npm run dev`      | Servidor de desarrollo                                |
-| `npm run build`    | Compilación de producción                             |
-| `npm run check`    | Tipos + ESLint + formato + pruebas unitarias          |
-| `npm run test`     | Pruebas unitarias (Vitest)                            |
-| `npm run e2e`      | Pruebas de interfaz (Playwright)                      |
-| `npm run format`   | Aplica el formato de Prettier                         |
-| `npm run db:check` | Verifica la conexión con Supabase usando `.env.local` |
+| Comando                      | Qué hace                                              |
+| ---------------------------- | ----------------------------------------------------- |
+| `npm run dev`                | Servidor de desarrollo                                |
+| `npm run build`              | Compilación de producción                             |
+| `npm run check`              | Tipos + ESLint + formato + pruebas unitarias          |
+| `npm run test`               | Pruebas unitarias (Vitest)                            |
+| `npm run e2e`                | Pruebas de interfaz (Playwright)                      |
+| `npm run format`             | Aplica el formato de Prettier                         |
+| `npm run db:check`           | Verifica la conexión con Supabase usando `.env.local` |
+| `npm run crossword:generate` | Genera el SQL de un crucigrama a partir de un JSON    |
 
 La primera vez que uses `npm run e2e`, instala el navegador con `npx playwright install chromium`.
 
@@ -106,6 +107,10 @@ Los commits siguen el formato `tipo: descripción` (`feat`, `fix`, `docs`, `chor
 ## Documentación
 
 - [Arquitectura y decisiones técnicas](docs/architecture.md)
+- [Decisiones de diseño](docs/decisions.md)
+- [Almacenamiento local y migraciones](docs/local-storage.md)
+- [Leaderboards](docs/leaderboard.md)
+- [Scripts de contenido](docs/content-scripts.md)
 - [Ambientes: desarrollo y producción](docs/environments.md)
 - [Registro de cambios](CHANGELOG.md)
-- [Diseño](docs/design.md).
+- [Diseño](docs/design.md)

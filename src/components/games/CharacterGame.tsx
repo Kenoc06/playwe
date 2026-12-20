@@ -22,15 +22,17 @@ import { CharacterPlayArea } from "./CharacterPlayArea";
 import { CharacterResult } from "./CharacterResult";
 import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
+import { Chip } from "@/components/shared/Chip";
 
 type CharacterGameProps = {
   date: string;
   names: CharacterName[];
   leaderboard: readonly LeaderboardRow[] | null;
-  canPublish?: boolean;
+  /** Fecha anterior: sin clasificación ni publicación de puntuación. */
+  isPast?: boolean;
 };
 
-export function CharacterGame({ date, names, leaderboard, canPublish = true }: CharacterGameProps) {
+export function CharacterGame({ date, names, leaderboard, isPast = false }: CharacterGameProps) {
   const storageKey = characterGameKey(date);
 
   const raw = useSyncExternalStore(
@@ -77,6 +79,11 @@ export function CharacterGame({ date, names, leaderboard, canPublish = true }: C
           Character Dle
         </h1>
         <p className="text-mute text-sm font-medium">{formatChallengeDateLabel(date)}</p>
+        {isPast ? (
+          <div className="mt-2">
+            <Chip>Fecha anterior · no afecta tu racha</Chip>
+          </div>
+        ) : null}
       </div>
 
       <CharacterPlayArea
@@ -88,13 +95,15 @@ export function CharacterGame({ date, names, leaderboard, canPublish = true }: C
         onSelect={onSelect}
         onShowResult={() => setDialogOpen(true)}
         toolbar={
-          <button
-            type="button"
-            onClick={() => setBoardOpen(true)}
-            className={`${primaryButtonClass} w-fit justify-center`}
-          >
-            Clasificación
-          </button>
+          isPast ? null : (
+            <button
+              type="button"
+              onClick={() => setBoardOpen(true)}
+              className={`${primaryButtonClass} w-fit justify-center`}
+            >
+              Clasificación
+            </button>
+          )
         }
       />
 
@@ -109,7 +118,7 @@ export function CharacterGame({ date, names, leaderboard, canPublish = true }: C
             elapsedMs={elapsedMs}
             sheet={game.sheet}
           />
-          {canPublish ? (
+          {!isPast ? (
             <PublishScore
               date={date}
               attempts={game.guesses.length}
@@ -121,9 +130,11 @@ export function CharacterGame({ date, names, leaderboard, canPublish = true }: C
         </div>
       </Dialog>
 
-      <Dialog open={boardOpen} onClose={() => setBoardOpen(false)} title="Clasificación de hoy">
-        <LeaderboardList rows={leaderboard} />
-      </Dialog>
+      {isPast ? null : (
+        <Dialog open={boardOpen} onClose={() => setBoardOpen(false)} title="Clasificación de hoy">
+          <LeaderboardList rows={leaderboard} />
+        </Dialog>
+      )}
     </div>
   );
 }

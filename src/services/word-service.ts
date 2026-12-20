@@ -2,6 +2,7 @@ import "server-only";
 import { isValidChallengeDate } from "@/lib/date/panama";
 import { createClient } from "@/lib/supabase/server";
 import { dailyWordSchema, type DailyWord } from "@/schemas/word";
+import { challengeDatesSchema } from "@/schemas/challenge-dates";
 
 export type DailyWordResult =
   { status: "ok"; challenge: DailyWord } | { status: "empty" } | { status: "error" };
@@ -17,4 +18,14 @@ export async function getDailyWord(date: string): Promise<DailyWordResult> {
 
   const parsed = dailyWordSchema.safeParse(data[0]);
   return parsed.success ? { status: "ok", challenge: parsed.data } : { status: "error" };
+}
+
+/** Fechas con palabra publicada (hoy y anteriores), de la más reciente a la más antigua. */
+export async function getWordDates(): Promise<string[] | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_word_dates");
+  if (error) return null;
+
+  const parsed = challengeDatesSchema.safeParse(data ?? []);
+  return parsed.success ? parsed.data : null;
 }
