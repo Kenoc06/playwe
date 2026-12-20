@@ -41,7 +41,10 @@ export function ModeStatsCard({
       aria-labelledby={`stats-${mode.id}`}
       className="border-line bg-surface shadow-hard flex flex-col gap-3 rounded-2xl border-2 p-4"
     >
-      <h2 id={`stats-${mode.id}`} className="font-display flex items-center gap-2 text-xl font-extrabold">
+      <h2
+        id={`stats-${mode.id}`}
+        className="font-display flex items-center gap-2 text-xl font-extrabold"
+      >
         <span
           className={cn("border-line size-3 rounded-full border-[1.5px]", ACCENT_BG[mode.accent])}
         />

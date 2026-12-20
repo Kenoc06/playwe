@@ -5,7 +5,7 @@ import { ArrowLeftIcon } from "@/components/shared/icons";
 import { iconButtonClass } from "@/components/shared/styles";
 import { GAME_MODES, type GameModeId } from "@/config/games";
 import { formatChallengeDateLabel } from "@/lib/date/format";
-import { readRaw, subscribeToStore } from "@/lib/storage/local-store";
+import { isStorageAvailable, readRaw, subscribeToStore } from "@/lib/storage/local-store";
 import {
   WEEKDAY_LABELS,
   buildMonthGrid,
@@ -27,6 +27,7 @@ import { CalendarDayPanel } from "./CalendarDayPanel";
 import { ACCENT_BG, STATUS_LABEL, StatusDot } from "./StatusDot";
 
 const LEGEND_STATUSES = ["new", "started", "done", "lost"] as const;
+const noopSubscribe = () => () => {};
 
 export function CalendarView({ today, dates }: { today: string; dates: ModeDates }) {
   const available = useMemo(
@@ -44,6 +45,7 @@ export function CalendarView({ today, dates }: { today: string; dates: ModeDates
   }, [dates, today]);
   const latestMonth = monthOf(today);
 
+  const canSave = useSyncExternalStore(noopSubscribe, isStorageAvailable, () => true);
   const [month, setMonth] = useState(latestMonth);
   const [selected, setSelected] = useState(today);
 
@@ -95,6 +97,14 @@ export function CalendarView({ today, dates }: { today: string; dates: ModeDates
           Vuelve a jugar los desafíos de días anteriores.
         </p>
       </div>
+      {canSave ? null : (
+        <p
+          role="note"
+          className="border-line bg-c3 text-on-accent rounded-xl border-2 px-3 py-2 text-sm font-medium"
+        >
+          Tu navegador no permite guardar el progreso: el calendario no recordará lo que completes.
+        </p>
+      )}
 
       <section
         aria-label="Calendario"

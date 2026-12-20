@@ -27,8 +27,7 @@ const characterSave = (
   count: number,
   startedAt: number | null,
   finishedAt: number | null,
-) =>
-  JSON.stringify({ v: 1, guesses: guesses(count), status, startedAt, finishedAt, sheet: null });
+) => JSON.stringify({ v: 1, guesses: guesses(count), status, startedAt, finishedAt, sheet: null });
 
 const crosswordSave = (startedAt: number | null, finishedAt: number | null) =>
   JSON.stringify({ version: 1, letters: {}, completedEntryIds: [], startedAt, finishedAt });

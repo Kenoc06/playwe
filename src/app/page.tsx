@@ -12,7 +12,7 @@ export default function HomePage() {
           Tus desafíos de hoy
         </h1>
       </section>
-       <TodayProgress />
+      <TodayProgress />
       <ul className="grid gap-4 md:grid-cols-3">
         {GAME_MODES.map((mode, index) => (
           <li key={mode.id} className="flex">

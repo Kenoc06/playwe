@@ -29,3 +29,23 @@
   leaderboard ni afecta la racha.
 - Leaderboard de Character Dle: mismas tablas, funciones y limpieza de 7 días que Adivina la palabra
   (`game_mode = 'character'`). Solo se puede publicar el desafío de hoy o de ayer.
+
+## Fase 6: sistema general
+
+- Palabra y personajes se juegan en fechas anteriores en `/palabra/[fecha]` y `/personajes/[fecha]`
+  (la fecha de hoy redirige a la ruta principal). No muestran clasificación ni permiten publicar, para
+  no duplicar resultados del leaderboard (especificación 8).
+- El calendario lee las fechas publicadas con `get_word_dates`, `get_character_dates` y
+  `get_crossword_dates` (solo hasta hoy en Panamá) y el estado de cada día del guardado local.
+- Las estadísticas y la racha se calculan siempre a partir de las partidas guardadas por fecha: no hay
+  contadores aparte.
+- Racha: un día cuenta solo si los tres desafíos se ganaron el mismo día de su fecha, en hora de
+  Panamá. Una victoria posterior a la medianoche es "histórica" y no suma. La racha se sigue mostrando
+  si ayer se completó y hoy aún no. Las reglas están en `src/modules/statistics/streak.ts`
+  (`STREAK_MODES`).
+- Las estadísticas incluyen las fechas anteriores jugadas; solo la racha las excluye. El personaje
+  aleatorio no cuenta.
+- La palabra es el único modo donde se puede perder; las "victorias seguidas" solo existen ahí.
+- El almacenamiento local tiene versión propia y migraciones (ver [almacenamiento local](local-storage.md)).
+- Limitación aceptada: la hora de fin sale del reloj del dispositivo; quien lo cambie puede alterar su
+  racha (sin antifraude, como en la sección 10.5 de la especificación).
