@@ -10,6 +10,7 @@ import {
   type CharacterName,
   type CharacterSheet,
 } from "@/schemas/character";
+import { challengeDatesSchema } from "@/schemas/challenge-dates";
 
 /** null si no se pudo cargar. */
 export async function getCharacterNames(): Promise<CharacterName[] | null> {
@@ -77,4 +78,14 @@ export async function compareGuess(targetId: string, characterId: string): Promi
   if (data === null) return { status: "empty" };
   const parsed = guessResultSchema.safeParse(data);
   return parsed.success ? { status: "ok", result: parsed.data } : { status: "error" };
+}
+
+/** Fechas con personaje publicado (hoy y anteriores), de la más reciente a la más antigua. */
+export async function getCharacterDates(): Promise<string[] | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_character_dates");
+  if (error) return null;
+
+  const parsed = challengeDatesSchema.safeParse(data ?? []);
+  return parsed.success ? parsed.data : null;
 }

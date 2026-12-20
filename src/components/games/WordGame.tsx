@@ -40,11 +40,12 @@ const noopSubscribe = () => () => {};
 export function WordGame({
   challenge,
   leaderboard,
-  canPublish = true,
+  isPast = false,
 }: {
   challenge: DailyWord;
   leaderboard: readonly LeaderboardRow[] | null;
-  canPublish?: boolean;
+  /** Fecha anterior: sin clasificación ni publicación de puntuación. */
+  isPast?: boolean;
 }) {
   const length = Array.from(challenge.word).length;
   const storageKey = wordGameKey(challenge.date);
@@ -154,6 +155,7 @@ export function WordGame({
 
       <div className="flex flex-wrap items-center gap-2">
         <Chip>{attemptLabel}</Chip>
+        {isPast ? <Chip>Fecha anterior · no afecta tu racha</Chip> : null}
         {game.startedAt !== null ? (
           <Chip>
             <ClockIcon size={16} />
@@ -200,13 +202,15 @@ export function WordGame({
             Ver resultado
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => setBoardOpen(true)}
-          className={`${primaryButtonClass} justify-center`}
-        >
-          Clasificación
-        </button>
+        {isPast ? null : (
+          <button
+            type="button"
+            onClick={() => setBoardOpen(true)}
+            className={`${primaryButtonClass} justify-center`}
+          >
+            Clasificación
+          </button>
+        )}
       </div>
 
       <Dialog
@@ -221,7 +225,7 @@ export function WordGame({
             guesses={game.guesses}
             elapsedMs={elapsedMs}
           />
-          {game.status === "won" && canPublish ? (
+          {game.status === "won" && !isPast ? (
             <PublishScore
               date={challenge.date}
               attempts={game.guesses.length}
