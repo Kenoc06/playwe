@@ -1,3 +1,4 @@
+import { runStorageMigrations, type MigrationStore } from "./migrations";
 const cache = new Map<string, string | null>();
 const listeners = new Set<() => void>();
 let storageAvailable: boolean | null = null;
@@ -8,6 +9,41 @@ function getStorage(): Storage | null {
   } catch {
     return null;
   }
+}
+
+let migrationsDone = false;
+
+function toMigrationStore(storage: Storage): MigrationStore {
+  return {
+    keys(prefix) {
+      const keys: string[] = [];
+      for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index);
+        if (key !== null && key.startsWith(prefix)) keys.push(key);
+      }
+      return keys;
+    },
+    get: (key) => storage.getItem(key),
+    set: (key, value) => storage.setItem(key, value),
+    remove: (key) => storage.removeItem(key),
+  };
+}
+
+/** Antes del primer uso, deja los datos guardados en la versión actual del formato. */
+function migrateStorageOnce(): void {
+  if (migrationsDone) return;
+  migrationsDone = true;
+  const storage = getStorage();
+  if (!storage) return;
+  try {
+    const outcome = runStorageMigrations(toMigrationStore(storage));
+    if (outcome.status === "failed") {
+      console.warn("Playwe: no se pudo migrar el almacenamiento local", outcome.error);
+    }
+  } catch {
+    // Un fallo del almacenamiento nunca debe impedir jugar.
+  }
+  cache.clear();
 }
 
 /** El modo privado o los bloqueos del navegador pueden impedir guardar datos. */
@@ -31,6 +67,7 @@ export function isStorageAvailable(): boolean {
 
 /** Lee un valor. Si el navegador no guarda datos, se usa la memoria de la sesión. */
 export function readRaw(key: string): string | null {
+  migrateStorageOnce();
   if (cache.has(key)) return cache.get(key) ?? null;
   let value: string | null = null;
   try {
@@ -44,6 +81,7 @@ export function readRaw(key: string): string | null {
 
 /** Devuelve false si no pudo persistir (la app sigue funcionando en memoria). */
 export function writeRaw(key: string, value: string): boolean {
+  migrateStorageOnce();
   cache.set(key, value);
   let persisted = false;
   try {
@@ -75,6 +113,7 @@ export function subscribeToStore(listener: () => void): () => void {
 
 /** Claves guardadas que empiezan con un prefijo (navegador y memoria de la sesión). */
 export function listKeys(prefix: string): string[] {
+  migrateStorageOnce();
   const keys = new Set<string>();
   try {
     const storage = getStorage();
