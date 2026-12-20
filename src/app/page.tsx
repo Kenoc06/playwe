@@ -1,6 +1,7 @@
 import { DailyStatus } from "@/components/shared/DailyStatus";
 import { GameCard } from "@/components/shared/GameCard";
 import { GAME_MODES } from "@/config/games";
+import { TodayProgress } from "@/components/shared/TodayProgress";
 
 export default function HomePage() {
   return (
@@ -11,6 +12,7 @@ export default function HomePage() {
           Tus desafíos de hoy
         </h1>
       </section>
+       <TodayProgress />
       <ul className="grid gap-4 md:grid-cols-3">
         {GAME_MODES.map((mode, index) => (
           <li key={mode.id} className="flex">

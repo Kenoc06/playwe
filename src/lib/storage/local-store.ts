@@ -72,3 +72,23 @@ export function subscribeToStore(listener: () => void): () => void {
     window.removeEventListener("storage", onStorage);
   };
 }
+
+/** Claves guardadas que empiezan con un prefijo (navegador y memoria de la sesión). */
+export function listKeys(prefix: string): string[] {
+  const keys = new Set<string>();
+  try {
+    const storage = getStorage();
+    if (storage) {
+      for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index);
+        if (key !== null && key.startsWith(prefix)) keys.add(key);
+      }
+    }
+  } catch {
+    // Sin acceso al almacenamiento: solo cuenta lo que está en memoria.
+  }
+  for (const [key, value] of cache) {
+    if (value !== null && key.startsWith(prefix)) keys.add(key);
+  }
+  return [...keys];
+}
