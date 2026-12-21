@@ -33,7 +33,7 @@ import type { LeaderboardRow } from "@/schemas/leaderboard";
 import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
 
-import { publishWordScore } from "@/app/palabra/actions";
+import { publishWordScore } from "@/app/(site)/palabra/actions";
 
 const noopSubscribe = () => () => {};
 
