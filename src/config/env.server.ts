@@ -19,3 +19,18 @@ export function getServerEnv(): ServerEnv {
   }
   return result.data;
 }
+
+const adminEnvSchema = z.object({
+  ADMIN_EMAIL: z.email(),
+});
+
+/** Correo del único administrador. Solo servidor. */
+export function getAdminEmail(): string {
+  const result = adminEnvSchema.safeParse({ ADMIN_EMAIL: process.env.ADMIN_EMAIL });
+  if (!result.success) {
+    throw new Error(
+      `Falta ADMIN_EMAIL o no es un correo válido:\n${z.prettifyError(result.error)}`,
+    );
+  }
+  return result.data.ADMIN_EMAIL.toLowerCase();
+}

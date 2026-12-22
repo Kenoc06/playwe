@@ -49,3 +49,10 @@
 - El almacenamiento local tiene versión propia y migraciones (ver [almacenamiento local](local-storage.md)).
 - Limitación aceptada: la hora de fin sale del reloj del dispositivo; quien lo cambie puede alterar su
   racha (sin antifraude, como en la sección 10.5 de la especificación).
+
+## Fase 7E: desafíos, rankings e historial
+
+- **Calendario de desafíos solo de lectura.** Asignar y quitar se hace desde cada palabra, personaje o crucigrama; el calendario únicamente muestra huecos y avisos, para no duplicar las reglas de programación.
+- **Eliminación de rankings con registro propio.** Se audita cada eliminación hecha desde el panel mediante una función, no con un disparador sobre toda la tabla, para que las publicaciones de los jugadores y la limpieza automática no llenen el historial.
+- **Historial inmutable desde la aplicación.** El servidor solo lee `admin_audit_log`; las correcciones, si hicieran falta, se hacen desde el SQL Editor.
+- **Sin moderación de crucigramas ni de modos aleatorios:** no tienen ranking (especificación 10).

@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
-import { guessRandomCharacter, startRandomCharacter } from "@/app/personajes/aleatorio/actions";
+import {
+  guessRandomCharacter,
+  startRandomCharacter,
+} from "@/app/(site)/personajes/aleatorio/actions";
 import { Dialog } from "@/components/modals/Dialog";
 import { primaryButtonClass } from "@/components/shared/styles";
 import { useNow } from "@/hooks/use-now";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
-import { guessDailyCharacter, publishCharacterScore } from "@/app/personajes/actions";
+import { guessDailyCharacter, publishCharacterScore } from "@/app/(site)/personajes/actions";
 import { Dialog } from "@/components/modals/Dialog";
 import { primaryButtonClass } from "@/components/shared/styles";
 import { useNow } from "@/hooks/use-now";
