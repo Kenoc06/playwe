@@ -1,8 +1,17 @@
 import "server-only";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { normalizeBankStatus, type BankWordStatus } from "@/modules/admin/crosswords";
+import {
+  bankWordDeleteBlockReason,
+  bankWordTextLockReason,
+  normalizeBankStatus,
+  type BankWordStatus,
+} from "@/modules/admin/crosswords";
 import { fail, ok, type ServiceResult } from "@/modules/admin/result";
+
+import type { BankWordFormInput } from "@/schemas/admin-crossword";
+
+const isUnique = (error: { code?: string } | null) => error?.code === "23505";
 
 // ---------- Banco de palabras ----------
 
@@ -63,4 +72,63 @@ export async function getBankWord(actor: string, id: string): Promise<BankWord |
     .maybeSingle();
   const parsed = bankRow.safeParse(data);
   return parsed.success ? toBankWord(parsed.data) : null;
+}
+
+export async function createBankWord(
+  actor: string,
+  input: BankWordFormInput,
+): Promise<ServiceResult<{ id: string }>> {
+  const { data, error } = await createAdminClient(actor)
+    .from("crossword_words")
+    .insert({
+      word: input.word,
+      clue: input.clue,
+      biblical_reference: input.reference,
+      status: input.status,
+    })
+    .select("id")
+    .single();
+  if (isUnique(error)) return fail(`Ya existe ${input.word} con esa misma adivinanza.`);
+  if (error || !data) return fail("No se pudo crear la palabra.");
+  return ok({ id: data.id as string });
+}
+
+export async function updateBankWord(
+  actor: string,
+  id: string,
+  input: BankWordFormInput,
+): Promise<ServiceResult<{ id: string }>> {
+  const current = await getBankWord(actor, id);
+  if (!current) return fail("La palabra ya no existe.");
+  if (current.word !== input.word) {
+    const blocked = bankWordTextLockReason(current.usedBy);
+    if (blocked) return fail(blocked);
+  }
+
+  const { data, error } = await createAdminClient(actor)
+    .from("crossword_words")
+    .update({
+      word: input.word,
+      clue: input.clue,
+      biblical_reference: input.reference,
+      status: input.status,
+    })
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (isUnique(error)) return fail(`Ya existe ${input.word} con esa misma adivinanza.`);
+  if (error || !data) return fail("No se pudo guardar la palabra.");
+  return ok({ id });
+}
+
+export async function deleteBankWord(actor: string, id: string): Promise<ServiceResult<null>> {
+  const current = await getBankWord(actor, id);
+  if (!current) return fail("La palabra ya no existe.");
+  const blocked = bankWordDeleteBlockReason(current.usedBy);
+  if (blocked) return fail(blocked);
+
+  const { error } = await createAdminClient(actor).from("crossword_words").delete().eq("id", id);
+  if (error?.code === "23503") return fail("La palabra está en uso y no se puede eliminar.");
+  if (error) return fail("No se pudo eliminar la palabra.");
+  return ok(null);
 }
