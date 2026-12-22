@@ -23,7 +23,7 @@ export function StatusDot({ status, accent }: { status: DayStatus; accent: GameM
   return (
     <span
       className={cn(
-        "border-line grid size-3 place-items-center rounded-full border-[1.5px]",
+        "border-line grid size-2.5 place-items-center rounded-full border-[1.5px] sm:size-3",
         status === "done" ? ACCENT_BG[accent] : status === "lost" ? "bg-miss" : "bg-surface",
       )}
     >
