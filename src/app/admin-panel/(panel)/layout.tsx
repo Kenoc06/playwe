@@ -23,6 +23,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <Link href={adminHref("/crucigramas")} className="rounded-xl px-3 py-2">
             Crucigramas
           </Link>
+          <Link href={adminHref("/desafios")} className="rounded-xl px-3 py-2">
+            Desafíos
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <span className="text-mute hidden text-sm sm:inline">{session.email}</span>
