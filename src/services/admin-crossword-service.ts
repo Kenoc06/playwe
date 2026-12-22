@@ -5,12 +5,22 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   bankWordDeleteBlockReason,
   bankWordTextLockReason,
+  crosswordAssignBlockReason,
+  crosswordLockedReason,
+  crosswordUnassignBlockReason,
   effectiveCrosswordStatus,
   normalizeBankStatus,
   type BankWordStatus,
   type CrosswordStatus,
 } from "@/modules/admin/crosswords";
 import { fail, ok, type ServiceResult } from "@/modules/admin/result";
+import { firstFreeDate } from "@/modules/admin/words";
+import {
+  buildBoardFromPlacements,
+  generateCrossword,
+  type CrosswordBoard,
+  type PlacementInput,
+} from "@/modules/crossword-game";
 import type { BankWordFormInput } from "@/schemas/admin-crossword";
 
 type Client = ReturnType<typeof createAdminClient>;
@@ -255,4 +265,211 @@ async function fetchCrossword(supabase: Client, id: string): Promise<AdminCrossw
 
 export async function getAdminCrossword(actor: string, id: string): Promise<AdminCrossword | null> {
   return fetchCrossword(createAdminClient(actor), id);
+}
+
+// ---------- Generador y tablero ----------
+
+export type PreviewResult =
+  | {
+      ok: true;
+      board: CrosswordBoard;
+      placements: PlacementInput[];
+      /** Problemas del tablero; si hay alguno, no se puede guardar. */
+      problems: string[];
+      attempts: number | null;
+    }
+  | { ok: false; problems: string[]; problematicWords: string[] };
+
+/** Palabras del banco en el orden pedido. Falla si falta alguna o es un borrador. */
+async function loadWordsInOrder(
+  supabase: Client,
+  wordIds: string[],
+): Promise<ServiceResult<Array<{ id: string; word: string; clue: string; reference: string }>>> {
+  const { data, error } = await supabase
+    .from("crossword_words")
+    .select("id, word, clue, biblical_reference, status")
+    .in("id", wordIds);
+  if (error) return fail("No se pudieron leer las palabras.");
+  const byId = new Map((data ?? []).map((row) => [row.id as string, row]));
+  const result = [];
+  for (const id of wordIds) {
+    const row = byId.get(id);
+    if (!row) return fail("Una de las palabras elegidas ya no existe.");
+    if (normalizeBankStatus(row.status as string) === "draft") {
+      return fail(`${row.word} está en borrador. Márcala como Revisada para usarla.`);
+    }
+    result.push({
+      id,
+      word: row.word as string,
+      clue: row.clue as string,
+      reference: row.biblical_reference as string,
+    });
+  }
+  return ok(result);
+}
+
+const placementsOf = (board: CrosswordBoard): PlacementInput[] =>
+  board.entries.map((e) => ({
+    wordIndex: e.wordIndex,
+    orientation: e.orientation,
+    row: e.row,
+    column: e.column,
+  }));
+
+export async function previewCrossword(
+  actor: string,
+  input: { wordIds: string[]; seed: number; placements?: PlacementInput[] },
+): Promise<PreviewResult> {
+  const loaded = await loadWordsInOrder(createAdminClient(actor), input.wordIds);
+  if (!loaded.ok) return { ok: false, problems: [loaded.error], problematicWords: [] };
+  const words = loaded.data.map((w) => w.word);
+
+  if (input.placements) {
+    const { board, problems } = buildBoardFromPlacements(words, input.placements);
+    return { ok: true, board, placements: placementsOf(board), problems, attempts: null };
+  }
+
+  const generated = generateCrossword(words, { seed: input.seed });
+  if (!generated.ok) {
+    return { ok: false, problems: generated.problems, problematicWords: generated.problematicWords };
+  }
+  const { board, problems } = buildBoardFromPlacements(words, placementsOf(generated.board));
+  return { ok: true, board, placements: placementsOf(board), problems, attempts: generated.attempts };
+}
+
+/** Guarda el tablero como borrador. El servidor vuelve a construirlo y validarlo: no confía en el navegador. */
+export async function saveCrosswordBoard(
+  actor: string,
+  input: {
+    crosswordId: string | null;
+    wordIds: string[];
+    placements: PlacementInput[];
+    origin: "generated" | "edited";
+  },
+): Promise<ServiceResult<{ id: string }>> {
+  const supabase = createAdminClient(actor);
+  const loaded = await loadWordsInOrder(supabase, input.wordIds);
+  if (!loaded.ok) return fail(loaded.error);
+
+  const { board, problems } = buildBoardFromPlacements(
+    loaded.data.map((w) => w.word),
+    input.placements,
+  );
+  if (problems.length > 0) return fail(`El tablero no es válido: ${problems[0]}`);
+
+  if (input.crosswordId) {
+    const current = await fetchCrossword(supabase, input.crosswordId);
+    if (!current) return fail("El crucigrama ya no existe.");
+    const blocked = crosswordLockedReason(current.assignedDate, getChallengeDate());
+    if (blocked) return fail(blocked);
+  }
+
+  const { data, error } = await supabase.rpc("admin_save_crossword", {
+    p_id: input.crosswordId,
+    p_width: board.width,
+    p_height: board.height,
+    p_rows: board.rows,
+    p_entries: board.entries.map((e) => ({
+      word_id: loaded.data[e.wordIndex].id,
+      orientation: e.orientation,
+      row: e.row,
+      column: e.column,
+      length: e.length,
+      number: e.number,
+    })),
+    p_generation: input.origin,
+  });
+
+  if (error?.code === "P0002") return fail("El crucigrama ya no existe.");
+  if (error?.code === "P0001") return fail("El crucigrama tiene fecha asignada: quita la asignación primero.");
+  if (error || typeof data !== "string") return fail("No se pudo guardar el crucigrama.");
+  return ok({ id: data });
+}
+
+/** Primer día desde hoy (Panamá) sin crucigrama asignado. */
+export async function getNextFreeCrosswordDate(actor: string): Promise<string> {
+  const today = getChallengeDate();
+  const { data } = await createAdminClient(actor)
+    .from("crosswords")
+    .select("challenge_date")
+    .gte("challenge_date", today);
+  return firstFreeDate(new Set((data ?? []).map((r) => r.challenge_date as string)), today);
+}
+
+// ---------- Estado, programación y borrado ----------
+
+export async function setCrosswordReview(
+  actor: string,
+  id: string,
+  status: "draft" | "reviewed",
+): Promise<ServiceResult<null>> {
+  const supabase = createAdminClient(actor);
+  const current = await fetchCrossword(supabase, id);
+  if (!current) return fail("El crucigrama ya no existe.");
+  const blocked = crosswordLockedReason(current.assignedDate, getChallengeDate());
+  if (blocked) return fail(blocked);
+
+  const { error } = await supabase.from("crosswords").update({ status }).eq("id", id);
+  if (error) return fail("No se pudo cambiar el estado.");
+  return ok(null);
+}
+
+export async function assignCrossword(
+  actor: string,
+  id: string,
+  date: string,
+): Promise<ServiceResult<null>> {
+  const supabase = createAdminClient(actor);
+  const current = await fetchCrossword(supabase, id);
+  if (!current) return fail("El crucigrama ya no existe.");
+
+  const { data: taken } = await supabase
+    .from("crosswords")
+    .select("id")
+    .eq("challenge_date", date)
+    .maybeSingle();
+
+  const blocked = crosswordAssignBlockReason({
+    storedStatus: current.storedStatus,
+    assignedDate: current.assignedDate,
+    targetDate: date,
+    taken: !!taken,
+    today: getChallengeDate(),
+  });
+  if (blocked) return fail(blocked);
+
+  const { error } = await supabase
+    .from("crosswords")
+    .update({ status: "published", challenge_date: date })
+    .eq("id", id);
+  if (isUnique(error)) return fail("Esa fecha acaba de ser ocupada por otro crucigrama.");
+  if (error) return fail("No se pudo programar el crucigrama.");
+  return ok(null);
+}
+
+export async function unassignCrossword(actor: string, id: string): Promise<ServiceResult<null>> {
+  const supabase = createAdminClient(actor);
+  const current = await fetchCrossword(supabase, id);
+  if (!current) return fail("El crucigrama ya no existe.");
+  const blocked = crosswordUnassignBlockReason(current.assignedDate, getChallengeDate());
+  if (blocked) return fail(blocked);
+
+  const { error } = await supabase
+    .from("crosswords")
+    .update({ status: "reviewed", challenge_date: null })
+    .eq("id", id);
+  if (error) return fail("No se pudo quitar la asignación.");
+  return ok(null);
+}
+
+export async function deleteCrossword(actor: string, id: string): Promise<ServiceResult<null>> {
+  const supabase = createAdminClient(actor);
+  const current = await fetchCrossword(supabase, id);
+  if (!current) return fail("El crucigrama ya no existe.");
+  const blocked = crosswordLockedReason(current.assignedDate, getChallengeDate());
+  if (blocked) return fail(blocked);
+
+  const { error } = await supabase.from("crosswords").delete().eq("id", id);
+  if (error) return fail("No se pudo eliminar el crucigrama.");
+  return ok(null);
 }

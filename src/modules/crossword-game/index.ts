@@ -1,5 +1,7 @@
 export { renderBoardText, validateBoard } from "./board";
 export { generateCrossword } from "./generator";
+export { buildBoardFromPlacements, MAX_BOARD_SIZE } from "./manual";
+export type { PlacementInput } from "./manual";
 export type {
   CrosswordBoard,
   CrosswordEntry,

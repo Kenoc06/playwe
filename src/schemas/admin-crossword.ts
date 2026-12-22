@@ -47,3 +47,32 @@ export function bankWordFieldErrors(error: z.ZodError): Record<string, string[]>
   }
   return result;
 }
+
+const wordIdsSchema = z
+  .array(z.uuid())
+  .min(6, "Elige 6 o 7 palabras.")
+  .max(7, "Elige 6 o 7 palabras.")
+  .refine((ids) => new Set(ids).size === ids.length, "Hay una palabra repetida.");
+
+export const placementSchema = z.object({
+  wordIndex: z.number().int().min(0).max(6),
+  orientation: z.enum(["across", "down"]),
+  row: z.number().int().min(-40).max(80),
+  column: z.number().int().min(-40).max(80),
+});
+
+export const generateInputSchema = z.object({
+  wordIds: wordIdsSchema,
+  seed: z.number().int().min(1).max(2_000_000_000),
+});
+
+export const rebuildInputSchema = z.object({
+  wordIds: wordIdsSchema,
+  placements: z.array(placementSchema).min(1).max(7),
+});
+
+export const saveBoardInputSchema = rebuildInputSchema.extend({
+  /** Id del crucigrama que se actualiza; null para crear uno nuevo. */
+  crosswordId: z.uuid().nullable(),
+  origin: z.enum(["generated", "edited"]),
+});

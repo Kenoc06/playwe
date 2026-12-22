@@ -11,6 +11,11 @@ const MESSAGES: Record<string, string> = {
   "valor-agregado": "Valor añadido a la lista.",
   "valor-guardado": "Valor guardado.",
   "valor-eliminado": "Valor eliminado.",
+  "tablero-guardado": "Tablero guardado como borrador.",
+  "crucigrama-revisado": "Marcado como revisado. Ya puedes programarlo.",
+  "crucigrama-borrador": "Vuelve a ser borrador.",
+  "crucigrama-programado": "Crucigrama programado.",
+  "crucigrama-eliminado": "Crucigrama eliminado.",
 };
 
 export function Flash({ code }: { code?: string }) {

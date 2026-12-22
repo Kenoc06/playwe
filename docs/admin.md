@@ -37,3 +37,21 @@ Ruta: `/admin-panel/personajes/listas`.
 - La lista de Género es fija: el juego depende de sus dos valores.
 - Si se renombra un valor, los personajes que lo usan se actualizan solos (clave foránea con `on update cascade`).
 - Un valor en uso por algún personaje no se puede eliminar.
+
+## Crucigramas (Fase 7D)
+
+Rutas: `/admin-panel/crucigramas` (lista y constructor) y `/admin-panel/crucigramas/palabras` (banco).
+
+- **Banco de palabras**: cada entrada es palabra + adivinanza + referencia, en Borrador o Revisada. Solo las
+  revisadas se usan en un crucigrama. Una palabra usada en algún crucigrama no cambia de texto ni se elimina
+  (la adivinanza y la referencia sí se corrigen).
+- **Constructor**: se eligen 6 o 7 palabras, el generador propone un tablero (con variantes), se pueden mover
+  palabras a mano y se recalcula. El servidor vuelve a construir y validar el tablero al guardar
+  (`admin_save_crossword`, una sola transacción) y nunca guarda uno inválido. Si no se puede generar, el panel
+  indica las palabras problemáticas.
+- **Estados**: el administrador solo elige Borrador o Revisado. Programado y Publicado se deducen de la fecha
+  asignada (por dentro, tener fecha equivale a `status = 'published'`).
+- Un crucigrama con fecha asignada no se edita ni se elimina. Solo se quita una asignación futura. Guardar un
+  tablero lo devuelve a Borrador.
+- El script `npm run crossword:generate` y los scripts SQL siguen funcionando como alternativa.
+- Cada cambio queda en `admin_audit_log` (`crossword_words` y `crosswords`).
