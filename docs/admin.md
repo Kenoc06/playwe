@@ -11,3 +11,19 @@ Ruta: `/admin-panel/palabras`. Solo entra el administrador (ver Acceso).
 - Una palabra con fecha asignada no vuelve a Borrador. Solo se quita una asignación futura.
 - Cada cambio queda en `admin_audit_log` (disparadores `words_audit` y `daily_words_audit`).
 - El servidor usa `service_role` con permisos limitados a estas tablas.
+
+## Personajes (Fase 7C)
+
+Ruta: `/admin-panel/personajes`.
+
+- Estados guardados: Borrador, Revisado y Publicado. Un personaje **publicado** entra al juego
+  (autocompletado, modo aleatorio) aunque no tenga fecha; para programarlo debe estar publicado y activo.
+- Se guardan de una vez el personaje, sus nombres de búsqueda y sus etiquetas, con la función SQL
+  `admin_save_character` (una sola transacción).
+- Obligatorios: nombre, descripción, género, libro, época, al menos una ocupación, un pueblo y 1 o 2
+  cualidades. La relación es opcional y no entra en la comparación.
+- Los valores de cada etiqueta salen de listas cerradas; el servidor rechaza cualquier valor fuera de ellas.
+- Un personaje con fecha asignada debe seguir publicado y activo. Solo se quita una asignación futura.
+  Un personaje con fecha (pasada o futura) no se puede eliminar.
+- Cada cambio queda en `admin_audit_log` (disparadores sobre `characters`, `character_aliases`,
+  `character_tag_options`, `character_tag_values` y `daily_characters`).

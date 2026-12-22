@@ -4,6 +4,10 @@ const MESSAGES: Record<string, string> = {
   programada: "Palabra programada.",
   quitada: "Asignación quitada.",
   eliminada: "Palabra eliminada.",
+  creado: "Personaje creado.",
+  guardado: "Cambios guardados.",
+  programado: "Personaje programado.",
+  eliminado: "Personaje eliminado.",
 };
 
 export function Flash({ code }: { code?: string }) {
