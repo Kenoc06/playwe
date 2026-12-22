@@ -1,7 +1,7 @@
 import { BankWordForm } from "@/components/admin/BankWordForm";
 import { adminCardClass } from "@/components/admin/styles";
 import { adminHref } from "@/lib/admin/routes";
-import { createBankWordAction } from "../actions";
+import { createBankWordAction } from "../../actions";
 
 export const metadata = { title: "Nueva palabra del banco" };
 
