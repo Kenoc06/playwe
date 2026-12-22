@@ -15,7 +15,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </Link>
         <nav aria-label="Secciones del panel" className="flex flex-wrap gap-1 text-sm font-bold">
           <Link href={adminHref("/palabras")} className="rounded-xl px-3 py-2">
-            Resumen
+            Palabras
+          </Link>
+          <Link href={adminHref("/personajes")} className="rounded-xl px-3 py-2">
+            Personajes
           </Link>
         </nav>
         <div className="ml-auto flex items-center gap-3">
