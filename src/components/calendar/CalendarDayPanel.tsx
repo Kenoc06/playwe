@@ -43,25 +43,25 @@ export function CalendarDayPanel({
       </div>
 
       {anyAvailable ? (
-        <ul className="grid gap-2">
+        <ul className="grid grid-cols-1 gap-2">
           {rows.map(({ mode, status }) => (
             <li
               key={mode.id}
-              className="border-line bg-surface shadow-hard flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3"
+              className="border-line bg-surface shadow-hard flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border-2 px-4 py-3"
             >
-              <span className="flex min-w-0 items-center gap-2 font-bold">
+              <span className="flex items-center gap-2 font-bold">
                 <span
                   className={cn(
                     "border-line size-3 shrink-0 rounded-full border-[1.5px]",
                     ACCENT_BG[mode.accent],
                   )}
                 />
-                <span className="truncate">{mode.name}</span>
+                <span>{mode.name}</span>
               </span>
               {status === null ? (
-                <span className="text-mute text-sm font-bold">Sin desafío</span>
+                <span className="text-mute ml-auto text-sm font-bold">Sin desafío</span>
               ) : (
-                <span className="flex shrink-0 items-center gap-2">
+                <span className="ml-auto flex shrink-0 items-center gap-2">
                   <span
                     className={cn(
                       "rounded-full px-2.5 py-1 text-xs font-bold",

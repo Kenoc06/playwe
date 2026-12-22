@@ -108,7 +108,7 @@ export function CalendarView({ today, dates }: { today: string; dates: ModeDates
 
       <section
         aria-label="Calendario"
-        className="border-line bg-surface shadow-hard flex flex-col gap-3 rounded-2xl border-2 p-3"
+        className="border-line bg-surface shadow-hard flex flex-col gap-3 rounded-2xl border-2 p-2 sm:p-3"
       >
         <div className="flex items-center justify-between gap-2">
           <button
@@ -140,7 +140,7 @@ export function CalendarView({ today, dates }: { today: string; dates: ModeDates
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
           {cells.map((date, index) => {
             if (date === null) return <div key={`blank-${index}`} />;
 
@@ -166,10 +166,10 @@ export function CalendarView({ today, dates }: { today: string; dates: ModeDates
                 )}
               >
                 <span>{Number(date.slice(8))}</span>
-                <span aria-hidden className="flex items-center gap-0.5">
+                <span aria-hidden className="flex items-center sm:gap-0.5">
                   {statuses.map((status, modeIndex) =>
                     status === null ? (
-                      <span key={GAME_MODES[modeIndex].id} className="size-3" />
+                      <span key={GAME_MODES[modeIndex].id} className="size-2.5 sm:size-3" />
                     ) : (
                       <StatusDot
                         key={GAME_MODES[modeIndex].id}
