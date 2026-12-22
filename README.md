@@ -2,7 +2,7 @@
 
 Plataforma web de minijuegos bíblicos diarios. El nombre es provisional y se cambia desde `src/config/app.ts`.
 
-**Estado:** Fases 1 a 6 completas: los tres modos, calendario, estadísticas y racha. Falta el panel administrativo (Fase 7).
+**Estado:** Fases 1 a 8 completas. Sigue el lanzamiento (Fase 9)
 
 ## Modos de juego
 
@@ -114,3 +114,5 @@ Los commits siguen el formato `tipo: descripción` (`feat`, `fix`, `docs`, `chor
 - [Ambientes: desarrollo y producción](docs/environments.md)
 - [Registro de cambios](CHANGELOG.md)
 - [Diseño](docs/design.md)
+- [Seguridad](docs/security.md)
+- [Respaldos](docs/backups.md)

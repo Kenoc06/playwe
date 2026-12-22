@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [0.8.0] - 2026-12-22
+
+### Añadido
+
+- Script de respaldo y restauración del contenido (`npm run backup`).
+- Cabeceras de seguridad y revisión de permisos de la base de datos.
+- Pruebas e2e de acceso al panel y de pantallas pequeñas.
+
+### Cambiado
+
+- El ranking valida nombre, intentos y tiempo en la base de datos (migración `20261222160000_security_hardening.sql`).
+
+### Corregido
+
+- El calendario ya no se desborda en pantallas de 320px.
+
 ## [0.7.0] - 2026-12-22
 
 ### Añadido
