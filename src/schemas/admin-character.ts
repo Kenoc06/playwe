@@ -137,11 +137,7 @@ export function characterFieldErrors(error: z.ZodError): Record<string, string[]
 }
 
 export const optionFormSchema = z.object({
-  value: z
-    .string()
-    .trim()
-    .min(1, "Escribe el valor.")
-    .max(80, "Admite hasta 80 caracteres."),
+  value: z.string().trim().min(1, "Escribe el valor.").max(80, "Admite hasta 80 caracteres."),
   feminineValue: optionalText(80, "Admite hasta 80 caracteres."),
 });
 

@@ -6,11 +6,19 @@ import { requireAdmin } from "@/lib/admin/session";
 import { getChallengeDate } from "@/lib/date/panama";
 import { crosswordLockedReason } from "@/modules/admin/crosswords";
 import { wordIdSchema } from "@/schemas/admin-word";
-import { getAdminCrossword, listBankWords, previewCrossword } from "@/services/admin-crossword-service";
+import {
+  getAdminCrossword,
+  listBankWords,
+  previewCrossword,
+} from "@/services/admin-crossword-service";
 
 export const metadata = { title: "Editar tablero" };
 
-export default async function EditCrosswordBoardPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EditCrosswordBoardPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const session = await requireAdmin();
   const { id } = await params;
   if (!wordIdSchema.safeParse(id).success) notFound();

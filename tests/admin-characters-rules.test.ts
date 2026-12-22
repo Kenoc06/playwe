@@ -41,7 +41,10 @@ describe("buildTagPayload", () => {
   it("genera una fila por valor, con la persona solo en la relación", () => {
     const payload = buildTagPayload(selection);
     expect(payload).toHaveLength(8);
-    expect(payload.filter((p) => p.slug === "ocupacion").map((p) => p.value)).toEqual(["Pastor", "Mártir"]);
+    expect(payload.filter((p) => p.slug === "ocupacion").map((p) => p.value)).toEqual([
+      "Pastor",
+      "Mártir",
+    ]);
     expect(payload.find((p) => p.slug === "relacion")).toEqual({
       slug: "relacion",
       value: "Hermano de",
@@ -61,7 +64,10 @@ describe("vocabularyErrors", () => {
   });
 
   it("rechaza valores fuera de la lista", () => {
-    const errors = vocabularyErrors({ ...selection, jobs: ["Astronauta"], book: "Inventado" }, vocabulary);
+    const errors = vocabularyErrors(
+      { ...selection, jobs: ["Astronauta"], book: "Inventado" },
+      vocabulary,
+    );
     expect(errors.jobs).toBeDefined();
     expect(errors.book).toBeDefined();
     expect(errors.gender).toBeUndefined();
@@ -115,9 +121,15 @@ describe("reglas de programación", () => {
   });
 
   it("no permite fechas pasadas, repetir personaje ni pisar una fecha ocupada", () => {
-    expect(characterAssignBlockReason({ ...base, targetDate: "2026-12-20" })).toMatch(/hoy o una fecha futura/);
-    expect(characterAssignBlockReason({ ...base, assignedDate: "2026-12-30" })).toMatch(/Quita esa asignación/);
-    expect(characterAssignBlockReason({ ...base, assignedDate: "2026-12-01" })).toMatch(/no se puede volver/);
+    expect(characterAssignBlockReason({ ...base, targetDate: "2026-12-20" })).toMatch(
+      /hoy o una fecha futura/,
+    );
+    expect(characterAssignBlockReason({ ...base, assignedDate: "2026-12-30" })).toMatch(
+      /Quita esa asignación/,
+    );
+    expect(characterAssignBlockReason({ ...base, assignedDate: "2026-12-01" })).toMatch(
+      /no se puede volver/,
+    );
     expect(characterAssignBlockReason({ ...base, takenBy: "David" })).toMatch(/David/);
   });
 });
@@ -138,13 +150,15 @@ describe("protección de lo ya publicado", () => {
   it("con fecha debe seguir publicado y activo", () => {
     const keep = { status: "published" as const, isActive: true };
     expect(characterVisibilityBlockReason(keep, "2026-12-22", TODAY)).toBeNull();
-    expect(characterVisibilityBlockReason({ ...keep, isActive: false }, "2026-12-22", TODAY)).toMatch(
-      /Quita la asignación/,
-    );
-    expect(characterVisibilityBlockReason({ ...keep, status: "draft" }, "2026-12-01", TODAY)).toMatch(
-      /seguir publicado/,
-    );
-    expect(characterVisibilityBlockReason({ status: "draft", isActive: false }, null, TODAY)).toBeNull();
+    expect(
+      characterVisibilityBlockReason({ ...keep, isActive: false }, "2026-12-22", TODAY),
+    ).toMatch(/Quita la asignación/);
+    expect(
+      characterVisibilityBlockReason({ ...keep, status: "draft" }, "2026-12-01", TODAY),
+    ).toMatch(/seguir publicado/);
+    expect(
+      characterVisibilityBlockReason({ status: "draft", isActive: false }, null, TODAY),
+    ).toBeNull();
   });
 });
 
@@ -208,7 +222,9 @@ describe("parseCharacterForm", () => {
   });
 
   it("acepta como máximo 2 cualidades y al menos 1", () => {
-    const three = [...validEntries, ["qualities", "Justicia"], ["qualities", "Valor"]] as Array<[string, string]>;
+    const three = [...validEntries, ["qualities", "Justicia"], ["qualities", "Valor"]] as Array<
+      [string, string]
+    >;
     expect(parseCharacterForm(form(three)).success).toBe(false);
     const none = validEntries.filter(([k]) => k !== "qualities");
     expect(parseCharacterForm(form(none)).success).toBe(false);
@@ -222,14 +238,21 @@ describe("parseCharacterForm", () => {
   });
 
   it("rechaza un estado desconocido", () => {
-    const entries = validEntries.map(([k, v]): [string, string] => (k === "status" ? [k, "scheduled"] : [k, v]));
+    const entries = validEntries.map(([k, v]): [string, string] =>
+      k === "status" ? [k, "scheduled"] : [k, v],
+    );
     expect(parseCharacterForm(form(entries)).success).toBe(false);
   });
 });
 
 describe("parseOptionForm", () => {
   it("requiere el valor y deja la forma femenina como null si está vacía", () => {
-    const ok = parseOptionForm(form([["value", " Pastor "], ["feminine_value", ""]]));
+    const ok = parseOptionForm(
+      form([
+        ["value", " Pastor "],
+        ["feminine_value", ""],
+      ]),
+    );
     expect(ok.success && ok.data).toEqual({ value: "Pastor", feminineValue: null });
     expect(parseOptionForm(form([["value", "  "]])).success).toBe(false);
   });

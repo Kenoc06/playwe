@@ -32,7 +32,12 @@ type Props = {
 const MAX_LISTED = 60;
 const secondaryButton = "border-line rounded-2xl border-2 px-5 py-3 font-bold disabled:opacity-60";
 
-export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initialPreview }: Props) {
+export function CrosswordBuilder({
+  bank,
+  crosswordId,
+  initialWordIds = [],
+  initialPreview,
+}: Props) {
   const [selected, setSelected] = useState<string[]>(initialWordIds);
   const [query, setQuery] = useState("");
   const [onlyUnused, setOnlyUnused] = useState(false);
@@ -111,7 +116,8 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
 
   const board = preview && preview.ok ? preview.board : null;
   const problems = preview ? preview.problems : [];
-  const canSave = !!board && board.entries.length === selected.length && problems.length === 0 && !pending;
+  const canSave =
+    !!board && board.entries.length === selected.length && problems.length === 0 && !pending;
 
   return (
     <div className="flex flex-col gap-6">
@@ -166,7 +172,9 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
             const blocked = !checked && selected.length >= 7;
             return (
               <li key={w.id} className="border-line border-b-2 last:border-b-0">
-                <label className={`flex items-start gap-3 px-3 py-2 ${blocked ? "opacity-50" : ""}`}>
+                <label
+                  className={`flex items-start gap-3 px-3 py-2 ${blocked ? "opacity-50" : ""}`}
+                >
                   <input
                     type="checkbox"
                     checked={checked}
@@ -187,7 +195,9 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
               </li>
             );
           })}
-          {filtered.length === 0 ? <li className="text-mute px-3 py-3">Ninguna palabra coincide.</li> : null}
+          {filtered.length === 0 ? (
+            <li className="text-mute px-3 py-3">Ninguna palabra coincide.</li>
+          ) : null}
         </ul>
         {filtered.length > MAX_LISTED ? (
           <p className="text-mute text-sm">
@@ -214,7 +224,9 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
               Otra variante
             </button>
           ) : null}
-          {!countOk ? <span className="text-mute text-sm">Elige 6 o 7 palabras para generar.</span> : null}
+          {!countOk ? (
+            <span className="text-mute text-sm">Elige 6 o 7 palabras para generar.</span>
+          ) : null}
         </div>
       </section>
 
@@ -227,7 +239,8 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
           {preview.ok ? (
             <>
               <p className="text-mute text-sm">
-                {preview.board.width}×{preview.board.height} · {preview.board.intersections} intersecciones
+                {preview.board.width}×{preview.board.height} · {preview.board.intersections}{" "}
+                intersecciones
                 {preview.attempts ? ` · ${preview.attempts} intentos` : ""}
                 {edited ? " · editado a mano" : ""}
               </p>
@@ -237,8 +250,8 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
                 <summary className="cursor-pointer font-bold">Mover palabras a mano</summary>
                 <div className="mt-3 flex flex-col gap-3">
                   <p className="text-mute text-sm">
-                    Cambia la dirección o la posición (fila y columna, desde 1) y pulsa Recalcular. El
-                    tablero se vuelve a numerar y validar.
+                    Cambia la dirección o la posición (fila y columna, desde 1) y pulsa Recalcular.
+                    El tablero se vuelve a numerar y validar.
                   </p>
                   <ul className="flex flex-col gap-2">
                     {draft.map((p) => (
@@ -250,7 +263,9 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
                           aria-label="Dirección"
                           value={p.orientation}
                           onChange={(event) =>
-                            patchDraft(p.wordIndex, { orientation: event.target.value as "across" | "down" })
+                            patchDraft(p.wordIndex, {
+                              orientation: event.target.value as "across" | "down",
+                            })
                           }
                           className={`${adminInputClass} w-auto py-2`}
                         >
@@ -262,7 +277,9 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
                           <input
                             type="number"
                             value={p.row + 1}
-                            onChange={(event) => patchDraft(p.wordIndex, { row: Number(event.target.value) - 1 })}
+                            onChange={(event) =>
+                              patchDraft(p.wordIndex, { row: Number(event.target.value) - 1 })
+                            }
                             className={`${adminInputClass} w-20 py-2`}
                           />
                         </label>
@@ -281,7 +298,12 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
                     ))}
                   </ul>
                   <div>
-                    <button type="button" disabled={pending} onClick={rebuild} className={secondaryButton}>
+                    <button
+                      type="button"
+                      disabled={pending}
+                      onClick={rebuild}
+                      className={secondaryButton}
+                    >
                       Recalcular
                     </button>
                   </div>
@@ -334,12 +356,19 @@ export function CrosswordBuilder({ bank, crosswordId, initialWordIds = [], initi
               ) : null}
             </div>
           ) : preview.ok ? (
-            <p className="text-correct font-bold">El tablero es válido: conectado, numerado y sin choques.</p>
+            <p className="text-correct font-bold">
+              El tablero es válido: conectado, numerado y sin choques.
+            </p>
           ) : null}
 
           {preview.ok ? (
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" disabled={!canSave} onClick={save} className={primaryButtonClass}>
+              <button
+                type="button"
+                disabled={!canSave}
+                onClick={save}
+                className={primaryButtonClass}
+              >
                 {pending
                   ? "Guardando…"
                   : crosswordId

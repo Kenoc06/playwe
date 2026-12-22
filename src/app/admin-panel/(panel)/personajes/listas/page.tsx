@@ -30,8 +30,8 @@ export default async function TagListsPage({
           Listas cerradas
         </h1>
         <p className="text-mute mt-2">
-          Los valores que se pueden elegir al crear un personaje. Si cambias el texto de un valor, todos los
-          personajes que lo usan se actualizan. Un valor en uso no se puede eliminar.
+          Los valores que se pueden elegir al crear un personaje. Si cambias el texto de un valor,
+          todos los personajes que lo usan se actualizan. Un valor en uso no se puede eliminar.
         </p>
       </div>
 
@@ -49,19 +49,28 @@ export default async function TagListsPage({
             <details key={tag.id} id={tag.slug} className={adminCardClass}>
               <summary className="font-display cursor-pointer text-xl font-extrabold">
                 {tag.name}{" "}
-                <span className="text-mute text-sm font-normal">({tag.options.length} valores)</span>
+                <span className="text-mute text-sm font-normal">
+                  ({tag.options.length} valores)
+                </span>
               </summary>
               <div className="mt-4 flex flex-col gap-3">
                 {fixed ? (
                   <p className="text-mute text-sm">
-                    Lista fija: el juego depende de estos dos valores y no se pueden cambiar desde el panel.
+                    Lista fija: el juego depende de estos dos valores y no se pueden cambiar desde
+                    el panel.
                   </p>
                 ) : (
-                  <OptionAddForm action={addOptionAction.bind(null, tag.slug)} showFeminine={showFeminine} />
+                  <OptionAddForm
+                    action={addOptionAction.bind(null, tag.slug)}
+                    showFeminine={showFeminine}
+                  />
                 )}
                 <ul className="flex flex-col gap-2">
                   {tag.options.map((option) => (
-                    <li key={option.id} className="border-line flex flex-wrap items-start gap-3 border-t-2 pt-2">
+                    <li
+                      key={option.id}
+                      className="border-line flex flex-wrap items-start gap-3 border-t-2 pt-2"
+                    >
                       <div className="min-w-0 flex-1">
                         <OptionEditForm
                           action={updateOptionAction.bind(null, option.id, tag.slug)}

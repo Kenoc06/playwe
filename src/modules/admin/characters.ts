@@ -85,7 +85,8 @@ export function vocabularyErrors(
   };
   const multi = (field: string, slug: string, values: string[]) => {
     const set = allowed(slug);
-    if (values.some((value) => !set.has(value))) errors[field] = "Hay un valor que no está en la lista.";
+    if (values.some((value) => !set.has(value)))
+      errors[field] = "Hay un valor que no está en la lista.";
   };
 
   single("gender", TAG_SLUGS.gender, selection.gender);
@@ -153,7 +154,10 @@ export function characterAssignBlockReason(input: CharacterAssignInput): string 
   return null;
 }
 
-export function characterUnassignBlockReason(assignedDate: string | null, today: string): string | null {
+export function characterUnassignBlockReason(
+  assignedDate: string | null,
+  today: string,
+): string | null {
   if (!assignedDate) return "Este personaje no tiene fecha asignada.";
   if (assignedDate <= today) {
     return `Ya fue el personaje del ${assignedDate}: los jugadores lo vieron y no se puede quitar.`;
@@ -161,7 +165,10 @@ export function characterUnassignBlockReason(assignedDate: string | null, today:
   return null;
 }
 
-export function characterDeleteBlockReason(assignedDate: string | null, today: string): string | null {
+export function characterDeleteBlockReason(
+  assignedDate: string | null,
+  today: string,
+): string | null {
   if (!assignedDate) return null;
   return assignedDate <= today
     ? `Ya fue el personaje del ${assignedDate}: no se puede eliminar para no romper ese desafío.`

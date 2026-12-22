@@ -17,7 +17,8 @@ export const metadata = { title: "Palabras" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 const STATUSES: WordStatus[] = ["draft", "reviewed", "scheduled", "published"];
 
@@ -41,7 +42,8 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
   const all = result.data;
   const needle = q.toLocaleUpperCase("es");
   const words = all.filter((w) => {
-    if (needle && !w.word.includes(needle) && !w.hint.toLocaleUpperCase("es").includes(needle)) return false;
+    if (needle && !w.word.includes(needle) && !w.hint.toLocaleUpperCase("es").includes(needle))
+      return false;
     if (estado && w.status !== estado) return false;
     if (activa === "si" && !w.isActive) return false;
     if (activa === "no" && w.isActive) return false;
@@ -64,14 +66,24 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
       </div>
       <Flash code={ok} />
       <p className="text-mute text-sm">
-        {all.length} en total · {count("draft")} borradores · {count("reviewed")} revisadas sin fecha ·{" "}
-        {count("scheduled")} programadas · {count("published")} publicadas
+        {all.length} en total · {count("draft")} borradores · {count("reviewed")} revisadas sin
+        fecha · {count("scheduled")} programadas · {count("published")} publicadas
       </p>
 
-      <form method="get" action={base} className={`${adminCardClass} flex flex-wrap items-end gap-3`}>
+      <form
+        method="get"
+        action={base}
+        className={`${adminCardClass} flex flex-wrap items-end gap-3`}
+      >
         <label className="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-bold">
           Buscar
-          <input name="q" defaultValue={q} placeholder="Palabra o pista" autoComplete="off" className={adminInputClass} />
+          <input
+            name="q"
+            defaultValue={q}
+            placeholder="Palabra o pista"
+            autoComplete="off"
+            className={adminInputClass}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-bold">
           Estado
@@ -104,7 +116,9 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
 
       {words.length === 0 ? (
         <p className="text-mute">
-          {all.length === 0 ? "Todavía no hay palabras." : "Ninguna palabra coincide con los filtros."}
+          {all.length === 0
+            ? "Todavía no hay palabras."
+            : "Ninguna palabra coincide con los filtros."}
         </p>
       ) : (
         <div className={`${adminCardClass} overflow-x-auto`}>
@@ -128,10 +142,14 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
                     >
                       {w.word}
                     </Link>
-                    {!w.isActive ? <span className="text-mute ml-2 text-xs font-bold">desactivada</span> : null}
+                    {!w.isActive ? (
+                      <span className="text-mute ml-2 text-xs font-bold">desactivada</span>
+                    ) : null}
                   </td>
                   <td className="px-3 py-2 whitespace-nowrap">
-                    {w.difficulty ? DIFFICULTY_LABELS[w.difficulty as Difficulty] ?? w.difficulty : "—"}
+                    {w.difficulty
+                      ? (DIFFICULTY_LABELS[w.difficulty as Difficulty] ?? w.difficulty)
+                      : "—"}
                   </td>
                   <td className="px-3 py-2">{w.category ?? "—"}</td>
                   <td className="px-3 py-2">
@@ -140,7 +158,10 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
                   <td className="px-3 py-2 whitespace-nowrap">
                     {w.assignedDate ?? "—"}
                     {w.assignedDate && !w.isActive ? (
-                      <span title="Está desactivada: ese día no se podrá jugar" className="text-miss ml-1">
+                      <span
+                        title="Está desactivada: ese día no se podrá jugar"
+                        className="text-miss ml-1"
+                      >
                         ⚠
                       </span>
                     ) : null}

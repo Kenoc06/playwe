@@ -57,7 +57,7 @@ export default async function EditCharacterPage({ params, searchParams }: Props)
   const assigned = character.assignedDate;
   const flash = Array.isArray(ok) ? ok[0] : ok;
 
-    const today = getChallengeDate();
+  const today = getChallengeDate();
   const assignBlocked = assigned
     ? null
     : characterAssignBlockReason({
@@ -84,7 +84,9 @@ export default async function EditCharacterPage({ params, searchParams }: Props)
 
       <Flash code={flash} />
 
-      <p className="text-mute text-sm">{assigned ? `Fecha asignada: ${assigned}` : "Sin fecha asignada"}</p>
+      <p className="text-mute text-sm">
+        {assigned ? `Fecha asignada: ${assigned}` : "Sin fecha asignada"}
+      </p>
 
       <section className={adminCardClass} aria-labelledby="datos">
         <h2 id="datos" className="sr-only">
@@ -110,7 +112,9 @@ export default async function EditCharacterPage({ params, searchParams }: Props)
             status: character.status,
             isActive: character.isActive,
           }}
-          options={Object.fromEntries(tags.data.map((t) => [t.slug, t.options.map((o) => o.value)]))}
+          options={Object.fromEntries(
+            tags.data.map((t) => [t.slug, t.options.map((o) => o.value)]),
+          )}
           submitLabel="Guardar cambios"
           cancelHref={adminHref("/personajes")}
           visibilityLockedReason={
@@ -165,7 +169,6 @@ export default async function EditCharacterPage({ params, searchParams }: Props)
           />
         )}
       </section>
-
     </div>
   );
 }

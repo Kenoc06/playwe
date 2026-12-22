@@ -50,7 +50,9 @@ export function buildBoardFromPlacements(
   const width = all.length ? Math.max(...all.map((c) => c.column)) - minColumn + 1 : 1;
 
   if (width > MAX_BOARD_SIZE || height > MAX_BOARD_SIZE) {
-    problems.push(`El tablero mide ${width}x${height} y el máximo es ${MAX_BOARD_SIZE}x${MAX_BOARD_SIZE}.`);
+    problems.push(
+      `El tablero mide ${width}x${height} y el máximo es ${MAX_BOARD_SIZE}x${MAX_BOARD_SIZE}.`,
+    );
   }
 
   const grid = Array.from({ length: Math.min(height, 60) }, () =>

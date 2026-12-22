@@ -22,7 +22,10 @@ export function Flash({ code }: { code?: string }) {
   const message = code ? MESSAGES[code] : undefined;
   if (!message) return null;
   return (
-    <p role="status" className="border-line bg-correct text-on-accent rounded-2xl border-2 px-4 py-3 font-bold">
+    <p
+      role="status"
+      className="border-line bg-correct text-on-accent rounded-2xl border-2 px-4 py-3 font-bold"
+    >
       {message}
     </p>
   );

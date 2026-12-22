@@ -41,7 +41,7 @@ export default async function EditWordPage({ params, searchParams }: Props) {
 
   const flash = Array.isArray(ok) ? ok[0] : ok;
 
-    const today = getChallengeDate();
+  const today = getChallengeDate();
   const assignBlocked = word.assignedDate
     ? null
     : assignBlockReason({
@@ -52,7 +52,8 @@ export default async function EditWordPage({ params, searchParams }: Props) {
         takenBy: null,
         today,
       });
-  const suggestedDate = !word.assignedDate && !assignBlocked ? await getNextFreeWordDate(session.email) : today;
+  const suggestedDate =
+    !word.assignedDate && !assignBlocked ? await getNextFreeWordDate(session.email) : today;
   const unassignBlocked = unassignBlockReason(word.assignedDate, today);
   const deleteBlocked = deleteBlockReason(word.assignedDate, today);
 
@@ -86,7 +87,7 @@ export default async function EditWordPage({ params, searchParams }: Props) {
         cancelHref={adminHref("/palabras")}
         textLockedReason={wordTextLockReason(word.assignedDate, today)}
       />
-            <section className={`${adminCardClass} flex flex-col gap-4`}>
+      <section className={`${adminCardClass} flex flex-col gap-4`}>
         <h2 className="font-display text-xl font-extrabold">Programación</h2>
         {word.assignedDate ? (
           <>
@@ -108,7 +109,12 @@ export default async function EditWordPage({ params, searchParams }: Props) {
         ) : assignBlocked ? (
           <p className="text-mute text-sm">{assignBlocked}</p>
         ) : (
-          <AssignWordForm action={assignWordAction} wordId={word.id} today={today} suggestedDate={suggestedDate} />
+          <AssignWordForm
+            action={assignWordAction}
+            wordId={word.id}
+            today={today}
+            suggestedDate={suggestedDate}
+          />
         )}
       </section>
 

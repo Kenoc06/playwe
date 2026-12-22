@@ -331,10 +331,20 @@ export async function previewCrossword(
 
   const generated = generateCrossword(words, { seed: input.seed });
   if (!generated.ok) {
-    return { ok: false, problems: generated.problems, problematicWords: generated.problematicWords };
+    return {
+      ok: false,
+      problems: generated.problems,
+      problematicWords: generated.problematicWords,
+    };
   }
   const { board, problems } = buildBoardFromPlacements(words, placementsOf(generated.board));
-  return { ok: true, board, placements: placementsOf(board), problems, attempts: generated.attempts };
+  return {
+    ok: true,
+    board,
+    placements: placementsOf(board),
+    problems,
+    attempts: generated.attempts,
+  };
 }
 
 /** Guarda el tablero como borrador. El servidor vuelve a construirlo y validarlo: no confía en el navegador. */
@@ -381,7 +391,8 @@ export async function saveCrosswordBoard(
   });
 
   if (error?.code === "P0002") return fail("El crucigrama ya no existe.");
-  if (error?.code === "P0001") return fail("El crucigrama tiene fecha asignada: quita la asignación primero.");
+  if (error?.code === "P0001")
+    return fail("El crucigrama tiene fecha asignada: quita la asignación primero.");
   if (error || typeof data !== "string") return fail("No se pudo guardar el crucigrama.");
   return ok({ id: data });
 }

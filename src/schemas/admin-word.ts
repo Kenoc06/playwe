@@ -33,9 +33,7 @@ export type WordFormInput = z.output<typeof wordFormSchema>;
 
 export const wordIdSchema = z.uuid();
 
-export const assignDateSchema = z
-  .string()
-  .refine(isValidChallengeDate, "Elige una fecha válida.");
+export const assignDateSchema = z.string().refine(isValidChallengeDate, "Elige una fecha válida.");
 
 export function parseWordForm(formData: FormData) {
   return wordFormSchema.safeParse({

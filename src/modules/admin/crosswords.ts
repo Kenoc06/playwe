@@ -62,7 +62,10 @@ export function crosswordAssignBlockReason(input: CrosswordAssignInput): string 
   return null;
 }
 
-export function crosswordUnassignBlockReason(assignedDate: string | null, today: string): string | null {
+export function crosswordUnassignBlockReason(
+  assignedDate: string | null,
+  today: string,
+): string | null {
   if (!assignedDate) return "Este crucigrama no tiene fecha asignada.";
   if (assignedDate <= today) {
     return `Ya se publicó el ${assignedDate}: los jugadores lo vieron y no se puede quitar.`;
