@@ -8,6 +8,9 @@ const MESSAGES: Record<string, string> = {
   guardado: "Cambios guardados.",
   programado: "Personaje programado.",
   eliminado: "Personaje eliminado.",
+  "valor-agregado": "Valor añadido a la lista.",
+  "valor-guardado": "Valor guardado.",
+  "valor-eliminado": "Valor eliminado.",
 };
 
 export function Flash({ code }: { code?: string }) {

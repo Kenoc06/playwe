@@ -27,3 +27,13 @@ Ruta: `/admin-panel/personajes`.
   Un personaje con fecha (pasada o futura) no se puede eliminar.
 - Cada cambio queda en `admin_audit_log` (disparadores sobre `characters`, `character_aliases`,
   `character_tag_options`, `character_tag_values` y `daily_characters`).
+
+  ### Listas cerradas
+
+Ruta: `/admin-panel/personajes/listas`.
+
+- Se pueden añadir, renombrar y eliminar los valores de Libro, Ocupación, Pueblo, Época, Relaciones y Cualidad.
+  En Ocupación y Pueblo se puede indicar la forma femenina (se muestra en personajes femeninos).
+- La lista de Género es fija: el juego depende de sus dos valores.
+- Si se renombra un valor, los personajes que lo usan se actualizan solos (clave foránea con `on update cascade`).
+- Un valor en uso por algún personaje no se puede eliminar.

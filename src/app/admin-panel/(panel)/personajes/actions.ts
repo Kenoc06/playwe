@@ -4,17 +4,21 @@ import { redirect } from "next/navigation";
 import { adminHref } from "@/lib/admin/routes";
 import { requireAdmin } from "@/lib/admin/session";
 import type { FormState } from "@/modules/admin/form-state";
+import { assignDateSchema, wordIdSchema } from "@/schemas/admin-word";
 import {
   characterFieldErrors,
   parseCharacterForm,
+  parseOptionForm,
   rawCharacterFormValues,
 } from "@/schemas/admin-character";
-import { assignDateSchema, wordIdSchema } from "@/schemas/admin-word";
 import {
+  addOption,
   assignCharacter,
   deleteCharacter,
+  deleteOption,
   saveCharacter,
   unassignCharacter,
+  updateOption,
 } from "@/services/admin-character-service";
 
 function failure(
@@ -96,4 +100,59 @@ export async function deleteCharacterAction(_prev: FormState, formData: FormData
   if (!result.ok) return simpleError(result.error);
 
   redirect(`${adminHref("/personajes")}?ok=eliminado`);
+}
+
+// ---- Listas cerradas ----
+// Estas acciones reciben primero el identificador del valor y de su lista (vía bind) y luego el formulario.
+
+export async function addOptionAction(
+  slug: string,
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const session = await requireAdmin();
+
+  const parsed = parseOptionForm(formData);
+  if (!parsed.success) return simpleError(parsed.error.issues[0]?.message ?? "Revisa el valor.");
+
+  const result = await addOption(session.email, slug, parsed.data.value, parsed.data.feminineValue);
+  if (!result.ok) return simpleError(result.error);
+
+  redirect(`${adminHref("/personajes/listas")}?ok=valor-agregado#${slug}`);
+}
+
+export async function updateOptionAction(
+  id: string,
+  slug: string,
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const session = await requireAdmin();
+
+  const optionId = wordIdSchema.safeParse(id);
+  if (!optionId.success) return simpleError("El valor no es válido.");
+  const parsed = parseOptionForm(formData);
+  if (!parsed.success) return simpleError(parsed.error.issues[0]?.message ?? "Revisa el valor.");
+
+  const result = await updateOption(session.email, optionId.data, parsed.data.value, parsed.data.feminineValue);
+  if (!result.ok) return simpleError(result.error);
+
+  redirect(`${adminHref("/personajes/listas")}?ok=valor-guardado#${slug}`);
+}
+
+export async function deleteOptionAction(
+  id: string,
+  slug: string,
+  _prev: FormState,
+  _formData: FormData,
+): Promise<FormState> {
+  const session = await requireAdmin();
+
+  const optionId = wordIdSchema.safeParse(id);
+  if (!optionId.success) return simpleError("El valor no es válido.");
+
+  const result = await deleteOption(session.email, optionId.data);
+  if (!result.ok) return simpleError(result.error);
+
+  redirect(`${adminHref("/personajes/listas")}?ok=valor-eliminado#${slug}`);
 }
