@@ -11,6 +11,7 @@ import {
   type WordStatus,
 } from "@/modules/admin/words";
 import { listAdminWords } from "@/services/admin-word-service";
+import { Flash } from "@/components/admin/Flash";
 
 export const metadata = { title: "Palabras" };
 
@@ -26,6 +27,7 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
   const q = first(params.q).trim();
   const estado = first(params.estado);
   const activa = first(params.activa);
+  const ok = first(params.ok);
 
   const result = await listAdminWords(session.email);
   if (!result.ok) {
@@ -60,7 +62,7 @@ export default async function AdminWordsPage({ searchParams }: { searchParams: S
           Nueva palabra
         </Link>
       </div>
-
+      <Flash code={ok} />
       <p className="text-mute text-sm">
         {all.length} en total · {count("draft")} borradores · {count("reviewed")} revisadas sin fecha ·{" "}
         {count("scheduled")} programadas · {count("published")} publicadas

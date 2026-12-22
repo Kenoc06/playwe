@@ -1,14 +1,27 @@
 import { notFound } from "next/navigation";
+import { AssignWordForm } from "@/components/admin/AssignWordForm";
+import { ConfirmActionForm } from "@/components/admin/ConfirmActionForm";
 import { Flash } from "@/components/admin/Flash";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { WordForm } from "@/components/admin/WordForm";
+import { adminCardClass } from "@/components/admin/styles";
 import { adminHref } from "@/lib/admin/routes";
 import { requireAdmin } from "@/lib/admin/session";
 import { getChallengeDate } from "@/lib/date/panama";
-import { wordTextLockReason } from "@/modules/admin/words";
+import {
+  assignBlockReason,
+  deleteBlockReason,
+  unassignBlockReason,
+  wordTextLockReason,
+} from "@/modules/admin/words";
 import { wordIdSchema } from "@/schemas/admin-word";
-import { getAdminWord } from "@/services/admin-word-service";
-import { updateWordAction } from "../actions";
+import { getAdminWord, getNextFreeWordDate } from "@/services/admin-word-service";
+import {
+  assignWordAction,
+  deleteWordAction,
+  unassignWordAction,
+  updateWordAction,
+} from "../actions";
 
 export const metadata = { title: "Editar palabra" };
 
@@ -27,6 +40,21 @@ export default async function EditWordPage({ params, searchParams }: Props) {
   if (!word) notFound();
 
   const flash = Array.isArray(ok) ? ok[0] : ok;
+
+    const today = getChallengeDate();
+  const assignBlocked = word.assignedDate
+    ? null
+    : assignBlockReason({
+        status: word.storedStatus,
+        isActive: word.isActive,
+        assignedDate: null,
+        targetDate: today,
+        takenBy: null,
+        today,
+      });
+  const suggestedDate = !word.assignedDate && !assignBlocked ? await getNextFreeWordDate(session.email) : today;
+  const unassignBlocked = unassignBlockReason(word.assignedDate, today);
+  const deleteBlocked = deleteBlockReason(word.assignedDate, today);
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
@@ -56,8 +84,49 @@ export default async function EditWordPage({ params, searchParams }: Props) {
         }}
         submitLabel="Guardar cambios"
         cancelHref={adminHref("/palabras")}
-        textLockedReason={wordTextLockReason(word.assignedDate, getChallengeDate())}
+        textLockedReason={wordTextLockReason(word.assignedDate, today)}
       />
+            <section className={`${adminCardClass} flex flex-col gap-4`}>
+        <h2 className="font-display text-xl font-extrabold">Programación</h2>
+        {word.assignedDate ? (
+          <>
+            <p>
+              Fecha asignada: <strong>{word.assignedDate}</strong>
+            </p>
+            {unassignBlocked ? (
+              <p className="text-mute text-sm">{unassignBlocked}</p>
+            ) : (
+              <ConfirmActionForm
+                action={unassignWordAction}
+                wordId={word.id}
+                label="Quitar fecha"
+                pendingLabel="Quitando…"
+                confirmMessage={`¿Quitar la fecha ${word.assignedDate} de esta palabra?`}
+              />
+            )}
+          </>
+        ) : assignBlocked ? (
+          <p className="text-mute text-sm">{assignBlocked}</p>
+        ) : (
+          <AssignWordForm action={assignWordAction} wordId={word.id} today={today} suggestedDate={suggestedDate} />
+        )}
+      </section>
+
+      <section className={`${adminCardClass} flex flex-col gap-4`}>
+        <h2 className="font-display text-xl font-extrabold">Eliminar</h2>
+        {deleteBlocked ? (
+          <p className="text-mute text-sm">{deleteBlocked}</p>
+        ) : (
+          <ConfirmActionForm
+            action={deleteWordAction}
+            wordId={word.id}
+            label="Eliminar palabra"
+            pendingLabel="Eliminando…"
+            confirmMessage={`¿Eliminar la palabra ${word.word}? No se puede deshacer.`}
+            danger
+          />
+        )}
+      </section>
     </div>
   );
 }
