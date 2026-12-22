@@ -5,13 +5,14 @@
 -- Si una palabra ya existe, se omite sin dar error.
 -- Este ejemplo usa una palabra que ya existe, así que no cambia nada.
 
-insert into public.words (word, hint, meaning, category, difficulty)
+insert into public.words (word, hint, meaning, category, difficulty, status)
 select v.word, v.hint, v.meaning, v.category,
   case
     when char_length(v.word) <= 6 then 'Facil'
     when char_length(v.word) <= 9 then 'Media'
     else 'Dificil'
-  end
+  end,
+  'reviewed'
 from (values
   ('ALABASTRO', 'Recipiente para guardar perfume',
    'Pequeño recipiente de perfume hecho originalmente de una piedra que había cerca de Alabastrón (Egipto). Solía tener un cuello estrecho que podía sellarse para evitar que el valioso perfume se saliera (Mr 14:3).',
