@@ -59,7 +59,9 @@ export async function getChallengeCalendar(
 
   const characterByDate = new Map<string, ChallengeItem>();
   for (const row of characters.data ?? []) {
-    const c = one(row.characters as One<{ primary_name: string; is_active: boolean; status: string }>);
+    const c = one(
+      row.characters as One<{ primary_name: string; is_active: boolean; status: string }>,
+    );
     let issue: string | null = null;
     if (c && !c.is_active) issue = "Está desactivado: ese día no se podrá jugar.";
     else if (c && c.status !== "published") issue = "No está publicado: ese día no se podrá jugar.";

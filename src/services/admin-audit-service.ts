@@ -13,12 +13,17 @@ export type AuditFilters = {
 
 export type AuditPage = { rows: AuditRow[]; total: number };
 
-export async function listAuditEntries(actor: string, filters: AuditFilters): Promise<ServiceResult<AuditPage>> {
+export async function listAuditEntries(
+  actor: string,
+  filters: AuditFilters,
+): Promise<ServiceResult<AuditPage>> {
   const from = (filters.page - 1) * AUDIT_PAGE_SIZE;
 
   let query = createAdminClient(actor)
     .from("admin_audit_log")
-    .select("id, created_at, actor, table_name, record_id, operation, old_data, new_data", { count: "exact" })
+    .select("id, created_at, actor, table_name, record_id, operation, old_data, new_data", {
+      count: "exact",
+    })
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .range(from, from + AUDIT_PAGE_SIZE - 1);

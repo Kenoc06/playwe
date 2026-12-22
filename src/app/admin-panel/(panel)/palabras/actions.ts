@@ -19,7 +19,11 @@ import {
   updateWord,
 } from "@/services/admin-word-service";
 
-function failure(error: string | null, formData: FormData, fieldErrors: Record<string, string[]> = {}): FormState {
+function failure(
+  error: string | null,
+  formData: FormData,
+  fieldErrors: Record<string, string[]> = {},
+): FormState {
   return { error, fieldErrors, values: rawWordFormValues(formData) };
 }
 

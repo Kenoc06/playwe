@@ -36,7 +36,12 @@ export function parseBankWordForm(formData: FormData) {
 /** Lo escrito, para repintar el formulario si hay un error. */
 export function rawBankWordValues(formData: FormData): Record<string, string> {
   const text = (name: string) => String(formData.get(name) ?? "");
-  return { word: text("word"), clue: text("clue"), reference: text("reference"), status: text("status") };
+  return {
+    word: text("word"),
+    clue: text("clue"),
+    reference: text("reference"),
+    status: text("status"),
+  };
 }
 
 export function bankWordFieldErrors(error: z.ZodError): Record<string, string[]> {

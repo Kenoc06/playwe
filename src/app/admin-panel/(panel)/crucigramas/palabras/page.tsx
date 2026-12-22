@@ -10,7 +10,8 @@ export const metadata = { title: "Banco de palabras" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 const PAGE_SIZE = 100;
 
@@ -36,7 +37,8 @@ export default async function BankWordsPage({ searchParams }: { searchParams: Se
   const all = result.data;
   const needle = q.toLocaleUpperCase("es");
   const words = all.filter((w) => {
-    if (needle && !w.word.includes(needle) && !w.clue.toLocaleUpperCase("es").includes(needle)) return false;
+    if (needle && !w.word.includes(needle) && !w.clue.toLocaleUpperCase("es").includes(needle))
+      return false;
     if (estado && w.status !== estado) return false;
     if (uso === "si" && w.usedBy === 0) return false;
     if (uso === "no" && w.usedBy > 0) return false;
@@ -78,7 +80,11 @@ export default async function BankWordsPage({ searchParams }: { searchParams: Se
         {all.filter((w) => w.usedBy === 0).length} sin usar
       </p>
 
-      <form method="get" action={base} className={`${adminCardClass} flex flex-wrap items-end gap-3`}>
+      <form
+        method="get"
+        action={base}
+        className={`${adminCardClass} flex flex-wrap items-end gap-3`}
+      >
         <label className="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-bold">
           Buscar
           <input
@@ -116,7 +122,9 @@ export default async function BankWordsPage({ searchParams }: { searchParams: Se
       </form>
 
       {visible.length === 0 ? (
-        <p className="text-mute">{all.length === 0 ? "El banco está vacío." : "Ninguna palabra coincide."}</p>
+        <p className="text-mute">
+          {all.length === 0 ? "El banco está vacío." : "Ninguna palabra coincide."}
+        </p>
       ) : (
         <div className={`${adminCardClass} overflow-x-auto`}>
           <table className="w-full text-left text-sm">

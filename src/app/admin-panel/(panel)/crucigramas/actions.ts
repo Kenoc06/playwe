@@ -38,7 +38,10 @@ function simpleError(error: string): FormState {
   return { error, fieldErrors: {} };
 }
 
-export async function createBankWordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function createBankWordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const parsed = parseBankWordForm(formData);
@@ -52,7 +55,10 @@ export async function createBankWordAction(_prev: FormState, formData: FormData)
   redirect(`${adminHref(`/crucigramas/palabras/${result.data.id}`)}?ok=creada`);
 }
 
-export async function updateBankWordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function updateBankWordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -69,7 +75,10 @@ export async function updateBankWordAction(_prev: FormState, formData: FormData)
   redirect(`${adminHref(`/crucigramas/palabras/${id.data}`)}?ok=guardada`);
 }
 
-export async function deleteBankWordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function deleteBankWordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -132,7 +141,11 @@ export async function saveCrosswordBoardAction(input: unknown): Promise<{ error:
 
 // ---------- Estado, programación y borrado ----------
 
-async function setReview(formData: FormData, status: "draft" | "reviewed", flash: string): Promise<FormState> {
+async function setReview(
+  formData: FormData,
+  status: "draft" | "reviewed",
+  flash: string,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -144,15 +157,24 @@ async function setReview(formData: FormData, status: "draft" | "reviewed", flash
   redirect(`${adminHref(`/crucigramas/${id.data}`)}?ok=${flash}`);
 }
 
-export async function markCrosswordReviewedAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function markCrosswordReviewedAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   return setReview(formData, "reviewed", "crucigrama-revisado");
 }
 
-export async function markCrosswordDraftAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function markCrosswordDraftAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   return setReview(formData, "draft", "crucigrama-borrador");
 }
 
-export async function assignCrosswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function assignCrosswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -166,7 +188,10 @@ export async function assignCrosswordAction(_prev: FormState, formData: FormData
   redirect(`${adminHref(`/crucigramas/${id.data}`)}?ok=crucigrama-programado`);
 }
 
-export async function unassignCrosswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function unassignCrosswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -178,7 +203,10 @@ export async function unassignCrosswordAction(_prev: FormState, formData: FormDa
   redirect(`${adminHref(`/crucigramas/${id.data}`)}?ok=quitada`);
 }
 
-export async function deleteCrosswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function deleteCrosswordAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));

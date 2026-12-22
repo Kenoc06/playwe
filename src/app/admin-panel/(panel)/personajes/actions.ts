@@ -29,7 +29,10 @@ function failure(
   return { error, fieldErrors, values: rawCharacterFormValues(formData) };
 }
 
-export async function createCharacterAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function createCharacterAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const parsed = parseCharacterForm(formData);
@@ -43,7 +46,10 @@ export async function createCharacterAction(_prev: FormState, formData: FormData
   redirect(`${adminHref(`/personajes/${result.data.id}`)}?ok=creado`);
 }
 
-export async function updateCharacterAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function updateCharacterAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -64,7 +70,10 @@ function simpleError(error: string): FormState {
   return { error, fieldErrors: {} };
 }
 
-export async function assignCharacterAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function assignCharacterAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -78,7 +87,10 @@ export async function assignCharacterAction(_prev: FormState, formData: FormData
   redirect(`${adminHref(`/personajes/${id.data}`)}?ok=programado`);
 }
 
-export async function unassignCharacterAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function unassignCharacterAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -90,7 +102,10 @@ export async function unassignCharacterAction(_prev: FormState, formData: FormDa
   redirect(`${adminHref(`/personajes/${id.data}`)}?ok=quitada`);
 }
 
-export async function deleteCharacterAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function deleteCharacterAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = wordIdSchema.safeParse(String(formData.get("id") ?? ""));
@@ -134,7 +149,12 @@ export async function updateOptionAction(
   const parsed = parseOptionForm(formData);
   if (!parsed.success) return simpleError(parsed.error.issues[0]?.message ?? "Revisa el valor.");
 
-  const result = await updateOption(session.email, optionId.data, parsed.data.value, parsed.data.feminineValue);
+  const result = await updateOption(
+    session.email,
+    optionId.data,
+    parsed.data.value,
+    parsed.data.feminineValue,
+  );
   if (!result.ok) return simpleError(result.error);
 
   redirect(`${adminHref("/personajes/listas")}?ok=valor-guardado#${slug}`);

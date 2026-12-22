@@ -43,7 +43,9 @@ export default async function CrosswordDetailPage({ params, searchParams }: Prop
   const locked = crosswordLockedReason(assigned, today);
   const unassignBlocked = crosswordUnassignBlockReason(assigned, today);
   const suggestedDate =
-    !assigned && crossword.storedStatus !== "draft" ? await getNextFreeCrosswordDate(session.email) : today;
+    !assigned && crossword.storedStatus !== "draft"
+      ? await getNextFreeCrosswordDate(session.email)
+      : today;
   const across = crossword.entries.filter((e) => e.orientation === "across");
   const down = crossword.entries.filter((e) => e.orientation === "down");
 
@@ -70,7 +72,10 @@ export default async function CrosswordDetailPage({ params, searchParams }: Prop
         {locked ? (
           <p className="text-mute text-sm">{locked}</p>
         ) : (
-          <Link href={adminHref(`/crucigramas/${id}/editar`)} className="text-sm font-bold underline">
+          <Link
+            href={adminHref(`/crucigramas/${id}/editar`)}
+            className="text-sm font-bold underline"
+          >
             Editar tablero
           </Link>
         )}
@@ -109,7 +114,9 @@ export default async function CrosswordDetailPage({ params, searchParams }: Prop
           <p className="text-mute text-sm">{locked}</p>
         ) : crossword.storedStatus === "draft" ? (
           <>
-            <p className="text-mute text-sm">Revísalo y márcalo como Revisado para poder programarlo.</p>
+            <p className="text-mute text-sm">
+              Revísalo y márcalo como Revisado para poder programarlo.
+            </p>
             <ConfirmActionForm
               action={markCrosswordReviewedAction}
               wordId={crossword.id}

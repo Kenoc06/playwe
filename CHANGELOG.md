@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [0.7.0] - 2026-12-22
+
+### Añadido
+- Panel administrativo en `/admin-panel` (sin enlace público), con acceso solo para el correo del administrador.
+- Gestión de palabras, personajes (con listas cerradas de etiquetas) y crucigramas (banco de palabras, generador y editor manual del tablero).
+- Programación de desafíos diarios sin duplicados y estados de contenido.
+- Calendario de desafíos con avisos de huecos y de contenido que no se podría jugar, y Resumen del día.
+- Moderación de rankings (eliminar resultados publicados).
+- Historial de cambios con filtros y detalle antes/después.
+
+### Cambiado
+- Las páginas públicas pasan al grupo de rutas `(site)`.
+- Las palabras tienen estado (borrador o revisada).
+
 ## 0.6.0
 
 - Calendario general (`/calendario`): mes navegable con el estado de los tres modos en cada día y acceso a cualquier fecha con desafío publicado.

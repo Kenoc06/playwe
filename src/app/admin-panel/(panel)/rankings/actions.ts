@@ -10,7 +10,10 @@ function simpleError(error: string): FormState {
   return { error, fieldErrors: {} };
 }
 
-export async function deleteRankingEntryAction(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function deleteRankingEntryAction(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const session = await requireAdmin();
 
   const id = String(formData.get("id") ?? "");
@@ -19,5 +22,7 @@ export async function deleteRankingEntryAction(_prev: FormState, formData: FormD
   const result = await deleteRankingEntry(session.email, id);
   if (!result.ok) return simpleError(result.error);
 
-  redirect(`${adminHref("/rankings")}?modo=${result.data.mode}&fecha=${result.data.date}&ok=eliminado`);
+  redirect(
+    `${adminHref("/rankings")}?modo=${result.data.mode}&fecha=${result.data.date}&ok=eliminado`,
+  );
 }

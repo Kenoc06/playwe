@@ -12,11 +12,16 @@ export const metadata = { title: "Crucigramas" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 const STATUSES: CrosswordStatus[] = ["draft", "reviewed", "scheduled", "published"];
 
-export default async function AdminCrosswordsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function AdminCrosswordsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const session = await requireAdmin();
   const params = await searchParams;
   const estado = first(params.estado);
@@ -43,7 +48,10 @@ export default async function AdminCrosswordsPage({ searchParams }: { searchPara
           Crucigramas
         </h1>
         <div className="ml-auto flex flex-wrap gap-3">
-          <Link href={`${base}/palabras`} className="border-line rounded-2xl border-2 px-5 py-3 font-bold">
+          <Link
+            href={`${base}/palabras`}
+            className="border-line rounded-2xl border-2 px-5 py-3 font-bold"
+          >
             Banco de palabras
           </Link>
           <Link href={`${base}/nuevo`} className={primaryButtonClass}>
@@ -55,11 +63,15 @@ export default async function AdminCrosswordsPage({ searchParams }: { searchPara
       <Flash code={first(params.ok)} />
 
       <p className="text-mute text-sm">
-        {all.length} en total · {count("draft")} borradores · {count("reviewed")} revisados sin fecha ·{" "}
-        {count("scheduled")} programados · {count("published")} publicados
+        {all.length} en total · {count("draft")} borradores · {count("reviewed")} revisados sin
+        fecha · {count("scheduled")} programados · {count("published")} publicados
       </p>
 
-      <form method="get" action={base} className={`${adminCardClass} flex flex-wrap items-end gap-3`}>
+      <form
+        method="get"
+        action={base}
+        className={`${adminCardClass} flex flex-wrap items-end gap-3`}
+      >
         <label className="flex flex-col gap-1.5 text-sm font-bold">
           Estado
           <select name="estado" defaultValue={estado} className={adminInputClass}>
@@ -83,7 +95,9 @@ export default async function AdminCrosswordsPage({ searchParams }: { searchPara
 
       {crosswords.length === 0 ? (
         <p className="text-mute">
-          {all.length === 0 ? "Todavía no hay crucigramas." : "Ningún crucigrama coincide con el filtro."}
+          {all.length === 0
+            ? "Todavía no hay crucigramas."
+            : "Ningún crucigrama coincide con el filtro."}
         </p>
       ) : (
         <div className={`${adminCardClass} overflow-x-auto`}>

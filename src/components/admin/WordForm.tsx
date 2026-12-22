@@ -45,7 +45,14 @@ function FieldError({ messages }: { messages?: string[] }) {
   );
 }
 
-export function WordForm({ action, initial, submitLabel, cancelHref, wordId, textLockedReason }: Props) {
+export function WordForm({
+  action,
+  initial,
+  submitLabel,
+  cancelHref,
+  wordId,
+  textLockedReason,
+}: Props) {
   const [state, formAction, pending] = useActionState(action, initialFormState);
   const values = state.values ?? initial;
   const [word, setWord] = useState(values.word);
@@ -88,7 +95,13 @@ export function WordForm({ action, initial, submitLabel, cancelHref, wordId, tex
 
       <label className={adminLabelClass}>
         Pista
-        <input name="hint" defaultValue={values.hint} maxLength={300} required className={adminInputClass} />
+        <input
+          name="hint"
+          defaultValue={values.hint}
+          maxLength={300}
+          required
+          className={adminInputClass}
+        />
         <FieldError messages={errors.hint} />
       </label>
 
@@ -106,7 +119,12 @@ export function WordForm({ action, initial, submitLabel, cancelHref, wordId, tex
 
       <label className={adminLabelClass}>
         Categoría (opcional)
-        <input name="category" defaultValue={values.category} maxLength={40} className={adminInputClass} />
+        <input
+          name="category"
+          defaultValue={values.category}
+          maxLength={40}
+          className={adminInputClass}
+        />
         <FieldError messages={errors.category} />
       </label>
 

@@ -10,7 +10,8 @@ export const metadata = { title: "Desafíos" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 const RANGES = [14, 30, 60] as const;
 
@@ -71,7 +72,8 @@ export default async function ChallengesPage({ searchParams }: { searchParams: S
     0,
   );
   const issues = rows.filter(
-    (day) => day.date >= today && [day.word, day.character, day.crossword].some((item) => item?.issue),
+    (day) =>
+      day.date >= today && [day.word, day.character, day.crossword].some((item) => item?.issue),
   ).length;
 
   const wordsHref = adminHref("/palabras");
@@ -85,7 +87,8 @@ export default async function ChallengesPage({ searchParams }: { searchParams: S
       </h1>
 
       <p className="text-mute text-sm">
-        Los próximos {days} días: {missing === 0 ? "todos los desafíos están asignados" : `${missing} por asignar`}
+        Los próximos {days} días:{" "}
+        {missing === 0 ? "todos los desafíos están asignados" : `${missing} por asignar`}
         {issues > 0 ? ` · ${issues} con avisos` : ""}. Los desafíos cambian a las 00:00 de Panamá.
       </p>
 
@@ -158,8 +161,8 @@ export default async function ChallengesPage({ searchParams }: { searchParams: S
       </div>
 
       <p className="text-mute text-sm">
-        Para asignar un desafío, abre una palabra, un personaje o un crucigrama listo y pulsa Programar. Un día
-        sin los tres desafíos deja a los jugadores sin ese modo.
+        Para asignar un desafío, abre una palabra, un personaje o un crucigrama listo y pulsa
+        Programar. Un día sin los tres desafíos deja a los jugadores sin ese modo.
       </p>
     </div>
   );

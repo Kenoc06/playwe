@@ -63,9 +63,9 @@ describe("buildBoardFromPlacements", () => {
 
   it("detecta palabras sin colocar o repetidas", () => {
     expect(
-      buildBoardFromPlacements(words, [{ wordIndex: 0, orientation: "across", row: 0, column: 0 }]).problems.join(
-        " ",
-      ),
+      buildBoardFromPlacements(words, [
+        { wordIndex: 0, orientation: "across", row: 0, column: 0 },
+      ]).problems.join(" "),
     ).toMatch(/Falta colocar la palabra LUZ/);
     expect(
       buildBoardFromPlacements(words, [
@@ -76,10 +76,13 @@ describe("buildBoardFromPlacements", () => {
   });
 
   it("detecta palabras formadas sin querer por letras vecinas", () => {
-    const { problems } = buildBoardFromPlacements(["SOL", "OSO"], [
-      { wordIndex: 0, orientation: "across", row: 0, column: 0 },
-      { wordIndex: 1, orientation: "across", row: 1, column: 0 },
-    ]);
+    const { problems } = buildBoardFromPlacements(
+      ["SOL", "OSO"],
+      [
+        { wordIndex: 0, orientation: "across", row: 0, column: 0 },
+        { wordIndex: 1, orientation: "across", row: 1, column: 0 },
+      ],
+    );
     expect(problems.length).toBeGreaterThan(0);
   });
 
@@ -119,9 +122,15 @@ describe("estados y reglas de crucigramas", () => {
     expect(crosswordAssignBlockReason(base)).toBeNull();
     expect(crosswordAssignBlockReason({ ...base, storedStatus: "draft" })).toMatch(/Revisado/);
     expect(crosswordAssignBlockReason({ ...base, taken: true })).toMatch(/otro crucigrama/);
-    expect(crosswordAssignBlockReason({ ...base, targetDate: "2026-12-20" })).toMatch(/hoy o una fecha futura/);
-    expect(crosswordAssignBlockReason({ ...base, assignedDate: "2026-12-30" })).toMatch(/Quita esa asignación/);
-    expect(crosswordAssignBlockReason({ ...base, assignedDate: "2026-12-01" })).toMatch(/ya se publicó/);
+    expect(crosswordAssignBlockReason({ ...base, targetDate: "2026-12-20" })).toMatch(
+      /hoy o una fecha futura/,
+    );
+    expect(crosswordAssignBlockReason({ ...base, assignedDate: "2026-12-30" })).toMatch(
+      /Quita esa asignación/,
+    );
+    expect(crosswordAssignBlockReason({ ...base, assignedDate: "2026-12-01" })).toMatch(
+      /ya se publicó/,
+    );
   });
 
   it("solo se quitan asignaciones futuras", () => {
@@ -190,22 +199,44 @@ describe("parseBankWordForm", () => {
 describe("esquemas del constructor", () => {
   it("pide 6 o 7 palabras distintas", () => {
     expect(generateInputSchema.safeParse({ wordIds: IDS, seed: 1 }).success).toBe(true);
-    expect(generateInputSchema.safeParse({ wordIds: IDS.slice(0, 5), seed: 1 }).success).toBe(false);
+    expect(generateInputSchema.safeParse({ wordIds: IDS.slice(0, 5), seed: 1 }).success).toBe(
+      false,
+    );
     expect(
       generateInputSchema.safeParse({ wordIds: [...IDS.slice(0, 5), IDS[0]], seed: 1 }).success,
     ).toBe(false);
   });
 
   it("valida las posiciones al guardar", () => {
-    const placements = IDS.map((_, i) => ({ wordIndex: i, orientation: "across" as const, row: i, column: 0 }));
+    const placements = IDS.map((_, i) => ({
+      wordIndex: i,
+      orientation: "across" as const,
+      row: i,
+      column: 0,
+    }));
     expect(
-      saveBoardInputSchema.safeParse({ wordIds: IDS, placements, crosswordId: null, origin: "generated" }).success,
+      saveBoardInputSchema.safeParse({
+        wordIds: IDS,
+        placements,
+        crosswordId: null,
+        origin: "generated",
+      }).success,
     ).toBe(true);
     expect(
-      saveBoardInputSchema.safeParse({ wordIds: IDS, placements, crosswordId: ID, origin: "edited" }).success,
+      saveBoardInputSchema.safeParse({
+        wordIds: IDS,
+        placements,
+        crosswordId: ID,
+        origin: "edited",
+      }).success,
     ).toBe(true);
     expect(
-      saveBoardInputSchema.safeParse({ wordIds: IDS, placements, crosswordId: null, origin: "otro" }).success,
+      saveBoardInputSchema.safeParse({
+        wordIds: IDS,
+        placements,
+        crosswordId: null,
+        origin: "otro",
+      }).success,
     ).toBe(false);
     expect(
       saveBoardInputSchema.safeParse({

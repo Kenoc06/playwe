@@ -69,7 +69,9 @@ export async function deleteRankingEntry(
   actor: string,
   id: string,
 ): Promise<ServiceResult<{ mode: string; date: string }>> {
-  const { data, error } = await createAdminClient(actor).rpc("admin_delete_leaderboard_entry", { p_id: id });
+  const { data, error } = await createAdminClient(actor).rpc("admin_delete_leaderboard_entry", {
+    p_id: id,
+  });
 
   if (error) {
     console.error("deleteRankingEntry", error);

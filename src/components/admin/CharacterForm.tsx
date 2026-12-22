@@ -138,7 +138,9 @@ function CheckGroup({
                 checked={checked}
                 disabled={!checked && full}
                 onChange={(event) =>
-                  onChange(event.target.checked ? [...selected, v] : selected.filter((s) => s !== v))
+                  onChange(
+                    event.target.checked ? [...selected, v] : selected.filter((s) => s !== v),
+                  )
                 }
                 className="size-5"
               />
@@ -202,7 +204,8 @@ export function CharacterForm({
           className={adminInputClass}
         />
         <span className="text-mute text-sm font-normal">
-          Solo nombres por los que alguien buscaría. Con ellos el autocompletado también lo encuentra.
+          Solo nombres por los que alguien buscaría. Con ellos el autocompletado también lo
+          encuentra.
         </span>
         <FieldError messages={err.aliases} />
       </label>
@@ -325,8 +328,8 @@ export function CharacterForm({
             <option value="published">Publicado (entra al juego)</option>
           </select>
           <span className="text-mute text-sm font-normal">
-            Solo un personaje publicado aparece en el autocompletado, en el modo aleatorio y puede ser el
-            del día.
+            Solo un personaje publicado aparece en el autocompletado, en el modo aleatorio y puede
+            ser el del día.
           </span>
           <FieldError messages={err.status} />
         </label>
@@ -340,7 +343,9 @@ export function CharacterForm({
         </div>
       </div>
 
-      {visibilityLockedReason ? <p className="text-mute text-sm">{visibilityLockedReason}</p> : null}
+      {visibilityLockedReason ? (
+        <p className="text-mute text-sm">{visibilityLockedReason}</p>
+      ) : null}
 
       {state.error ? (
         <p role="alert" className="text-miss font-bold">

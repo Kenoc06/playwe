@@ -47,7 +47,12 @@ export default async function EditBankWordPage({ params, searchParams }: Props) 
         <BankWordForm
           action={updateBankWordAction}
           bankWordId={word.id}
-          initial={{ word: word.word, clue: word.clue, reference: word.reference, status: word.status }}
+          initial={{
+            word: word.word,
+            clue: word.clue,
+            reference: word.reference,
+            status: word.status,
+          }}
           submitLabel="Guardar cambios"
           cancelHref={adminHref("/crucigramas/palabras")}
           wordLockedReason={bankWordTextLockReason(word.usedBy)}

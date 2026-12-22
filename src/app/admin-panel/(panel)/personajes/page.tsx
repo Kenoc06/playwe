@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { CharacterStatusBadge } from "@/components/admin/CharacterStatusBadge"; 
+import { CharacterStatusBadge } from "@/components/admin/CharacterStatusBadge";
 import { Flash } from "@/components/admin/Flash";
 import { adminCardClass, adminInputClass } from "@/components/admin/styles";
 import { primaryButtonClass } from "@/components/shared/styles";
 import { adminHref } from "@/lib/admin/routes";
 import { requireAdmin } from "@/lib/admin/session";
-import { CHARACTER_STATUS_LABELS, TAG_SLUGS, type CharacterStatus } from "@/modules/admin/characters";
+import {
+  CHARACTER_STATUS_LABELS,
+  TAG_SLUGS,
+  type CharacterStatus,
+} from "@/modules/admin/characters";
 import { listAdminCharacters } from "@/services/admin-character-service";
 import { normalizeSearch } from "@/utils/normalize-text";
 
@@ -18,7 +22,11 @@ const first = (value: string | string[] | undefined) =>
 
 const STATUSES: CharacterStatus[] = ["draft", "reviewed", "published"];
 
-export default async function AdminCharactersPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function AdminCharactersPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const session = await requireAdmin();
   const params = await searchParams;
   const q = first(params.q).trim();
@@ -40,7 +48,8 @@ export default async function AdminCharactersPage({ searchParams }: { searchPara
   const all = result.data;
   const needle = normalizeSearch(q);
   const characters = all.filter((c) => {
-    if (needle && ![c.name, ...c.aliases].some((n) => normalizeSearch(n).includes(needle))) return false;
+    if (needle && ![c.name, ...c.aliases].some((n) => normalizeSearch(n).includes(needle)))
+      return false;
     if (estado && c.status !== estado) return false;
     if (activo === "si" && !c.isActive) return false;
     if (activo === "no" && c.isActive) return false;
@@ -59,7 +68,10 @@ export default async function AdminCharactersPage({ searchParams }: { searchPara
           Personajes
         </h1>
         <div className="ml-auto flex flex-wrap gap-3">
-          <Link href={`${base}/listas`} className="border-line rounded-2xl border-2 px-5 py-3 font-bold">
+          <Link
+            href={`${base}/listas`}
+            className="border-line rounded-2xl border-2 px-5 py-3 font-bold"
+          >
             Listas cerradas
           </Link>
           <Link href={`${base}/nuevo`} className={primaryButtonClass}>
@@ -75,7 +87,11 @@ export default async function AdminCharactersPage({ searchParams }: { searchPara
         {count("published")} publicados (en el juego)
       </p>
 
-      <form method="get" action={base} className={`${adminCardClass} flex flex-wrap items-end gap-3`}>
+      <form
+        method="get"
+        action={base}
+        className={`${adminCardClass} flex flex-wrap items-end gap-3`}
+      >
         <label className="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-bold">
           Buscar
           <input
@@ -125,7 +141,9 @@ export default async function AdminCharactersPage({ searchParams }: { searchPara
 
       {characters.length === 0 ? (
         <p className="text-mute">
-          {all.length === 0 ? "Todavía no hay personajes." : "Ningún personaje coincide con los filtros."}
+          {all.length === 0
+            ? "Todavía no hay personajes."
+            : "Ningún personaje coincide con los filtros."}
         </p>
       ) : (
         <div className={`${adminCardClass} overflow-x-auto`}>
@@ -146,10 +164,16 @@ export default async function AdminCharactersPage({ searchParams }: { searchPara
                     <Link href={`${base}/${c.id}`} className="font-bold underline">
                       {c.name}
                     </Link>
-                    {!c.isActive ? <span className="text-mute ml-2 text-xs font-bold">desactivado</span> : null}
+                    {!c.isActive ? (
+                      <span className="text-mute ml-2 text-xs font-bold">desactivado</span>
+                    ) : null}
                   </td>
-                  <td className="px-3 py-2 whitespace-nowrap">{c.values[TAG_SLUGS.gender]?.[0] ?? "—"}</td>
-                  <td className="px-3 py-2 whitespace-nowrap">{c.values[TAG_SLUGS.book]?.[0] ?? "—"}</td>
+                  <td className="px-3 py-2 whitespace-nowrap">
+                    {c.values[TAG_SLUGS.gender]?.[0] ?? "—"}
+                  </td>
+                  <td className="px-3 py-2 whitespace-nowrap">
+                    {c.values[TAG_SLUGS.book]?.[0] ?? "—"}
+                  </td>
                   <td className="px-3 py-2">
                     <CharacterStatusBadge status={c.status} />
                   </td>

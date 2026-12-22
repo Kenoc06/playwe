@@ -85,7 +85,9 @@ const NOT_FOUND = "El personaje ya no existe.";
 const isUnique = (error: { code?: string } | null) => error?.code === "23505";
 
 /** Lee todas las filas aunque pasen del límite de una respuesta (1000). */
-async function fetchAllTagValues(supabase: Client): Promise<Array<{ tag_id: number; value: string }>> {
+async function fetchAllTagValues(
+  supabase: Client,
+): Promise<Array<{ tag_id: number; value: string }>> {
   const rows: Array<{ tag_id: number; value: string }> = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
@@ -160,7 +162,9 @@ function toAdminCharacter(row: z.output<typeof characterRow>, tags: AdminTag[]):
     nameInfo: row.name_info,
     description: row.description,
     references: row.scripture_references,
-    aliases: [...row.character_aliases].sort((a, b) => a.display_order - b.display_order).map((a) => a.alias),
+    aliases: [...row.character_aliases]
+      .sort((a, b) => a.display_order - b.display_order)
+      .map((a) => a.alias),
     status: normalizeCharacterStatus(row.status),
     isActive: row.is_active,
     assignedDate: pickAssignedDate(row.daily_characters.map((d) => d.challenge_date)),
@@ -187,7 +191,11 @@ export async function listAdminCharacters(actor: string): Promise<ServiceResult<
 async function fetchCharacter(supabase: Client, id: string): Promise<AdminCharacter | null> {
   try {
     const tags = await loadTags(supabase);
-    const { data, error } = await supabase.from("characters").select(SELECT).eq("id", id).maybeSingle();
+    const { data, error } = await supabase
+      .from("characters")
+      .select(SELECT)
+      .eq("id", id)
+      .maybeSingle();
     if (error || !data) return null;
     const parsed = characterRow.safeParse(data);
     return parsed.success ? toAdminCharacter(parsed.data, tags) : null;
@@ -369,7 +377,11 @@ export async function unassignCharacter(actor: string, id: string): Promise<Serv
 // ---- Listas cerradas (etiquetas) ----
 
 async function findTag(supabase: Client, slug: string) {
-  const { data } = await supabase.from("character_tags").select("id, slug").eq("slug", slug).maybeSingle();
+  const { data } = await supabase
+    .from("character_tags")
+    .select("id, slug")
+    .eq("slug", slug)
+    .maybeSingle();
   return data as { id: number; slug: string } | null;
 }
 

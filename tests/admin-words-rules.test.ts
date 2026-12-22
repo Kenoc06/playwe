@@ -97,29 +97,54 @@ describe("cambios sobre palabras publicadas o asignadas", () => {
     expect(wordTextLockReason("2026-12-01", TODAY)).not.toBeNull();
     expect(wordTextLockReason("2026-12-30", TODAY)).toBeNull();
     expect(
-      wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-01" }, { ...next, word: "ARCAS" }, TODAY),
+      wordChangeBlockReason(
+        { word: "ARCA", assignedDate: "2026-12-01" },
+        { ...next, word: "ARCAS" },
+        TODAY,
+      ),
     ).not.toBeNull();
   });
   it("una palabra asignada no vuelve a borrador", () => {
     expect(
-      wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-30" }, { ...next, status: "draft" }, TODAY),
+      wordChangeBlockReason(
+        { word: "ARCA", assignedDate: "2026-12-30" },
+        { ...next, status: "draft" },
+        TODAY,
+      ),
     ).not.toBeNull();
   });
   it("una palabra publicada no se desactiva, una futura sí", () => {
     expect(
-      wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-01" }, { ...next, isActive: false }, TODAY),
+      wordChangeBlockReason(
+        { word: "ARCA", assignedDate: "2026-12-01" },
+        { ...next, isActive: false },
+        TODAY,
+      ),
     ).not.toBeNull();
     expect(
-      wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-30" }, { ...next, isActive: false }, TODAY),
+      wordChangeBlockReason(
+        { word: "ARCA", assignedDate: "2026-12-30" },
+        { ...next, isActive: false },
+        TODAY,
+      ),
     ).toBeNull();
   });
   it("editar solo la pista de una publicada está permitido", () => {
-    expect(wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-01" }, next, TODAY)).toBeNull();
+    expect(
+      wordChangeBlockReason({ word: "ARCA", assignedDate: "2026-12-01" }, next, TODAY),
+    ).toBeNull();
   });
 });
 
 describe("formulario de palabra", () => {
-  const valid = { word: "arca", hint: "Pista", meaning: "", category: "", status: "draft", is_active: "on" };
+  const valid = {
+    word: "arca",
+    hint: "Pista",
+    meaning: "",
+    category: "",
+    status: "draft",
+    is_active: "on",
+  };
 
   it("pasa a mayúsculas y vacíos a null", () => {
     const result = parseWordForm(form(valid));

@@ -21,7 +21,8 @@ export const metadata = { title: "Rankings" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 export default async function RankingsPage({ searchParams }: { searchParams: SearchParams }) {
   const session = await requireAdmin();
@@ -46,15 +47,19 @@ export default async function RankingsPage({ searchParams }: { searchParams: Sea
         Rankings
       </h1>
 
-            {first(params.ok) === "eliminado" ? (
-        <p role="status" className="border-line bg-correct text-on-accent rounded-2xl border-2 px-4 py-3 font-bold">
+      {first(params.ok) === "eliminado" ? (
+        <p
+          role="status"
+          className="border-line bg-correct text-on-accent rounded-2xl border-2 px-4 py-3 font-bold"
+        >
           Resultado eliminado.
         </p>
       ) : null}
 
       <p className="text-mute text-sm">
-        Resultados que los jugadores publicaron voluntariamente. Solo se conservan los últimos {RETENTION_DAYS}{" "}
-        días: los anteriores se eliminan solos. Elimina aquí los nombres inadecuados.
+        Resultados que los jugadores publicaron voluntariamente. Solo se conservan los últimos{" "}
+        {RETENTION_DAYS} días: los anteriores se eliminan solos. Elimina aquí los nombres
+        inadecuados.
       </p>
 
       <nav aria-label="Modo" className="flex flex-wrap items-center gap-3 text-sm font-bold">
@@ -76,7 +81,8 @@ export default async function RankingsPage({ searchParams }: { searchParams: Sea
             href={`${adminHref("/rankings")}?modo=${mode}&fecha=${d}`}
             className={`rounded-xl border-2 px-3 py-1.5 font-bold ${d === date ? "border-line bg-surface" : "border-transparent underline"}`}
           >
-            {d === today ? "Hoy" : d.slice(5)} <span className="text-mute font-normal">({countOf(mode, d)})</span>
+            {d === today ? "Hoy" : d.slice(5)}{" "}
+            <span className="text-mute font-normal">({countOf(mode, d)})</span>
           </Link>
         ))}
       </nav>
@@ -110,7 +116,9 @@ export default async function RankingsPage({ searchParams }: { searchParams: Sea
                     <td className="py-2 pr-3">{index + 1}</td>
                     <td className="px-3 py-2 font-bold break-all">{entry.displayName}</td>
                     <td className="px-3 py-2">{entry.attempts}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">{formatDuration(entry.completionMs)}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">
+                      {formatDuration(entry.completionMs)}
+                    </td>
                     <td className="px-3 py-2">
                       <ConfirmActionForm
                         action={deleteRankingEntryAction}

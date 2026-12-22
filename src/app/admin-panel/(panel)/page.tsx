@@ -14,7 +14,9 @@ export default async function AdminHomePage() {
 
   const upcoming = result.ok ? result.data.filter((day) => day.date >= today) : [];
   const todayRow = upcoming.find((day) => day.date === today);
-  const missingDays = upcoming.filter((day) => !day.word || !day.character || !day.crossword).length;
+  const missingDays = upcoming.filter(
+    (day) => !day.word || !day.character || !day.crossword,
+  ).length;
   const issueDays = upcoming.filter((day) =>
     [day.word, day.character, day.crossword].some((item) => item?.issue),
   ).length;
@@ -51,7 +53,9 @@ export default async function AdminHomePage() {
                   {item ? (
                     <>
                       {item.label}
-                      {item.issue ? <span className="text-miss font-bold"> ⚠ {item.issue}</span> : null}
+                      {item.issue ? (
+                        <span className="text-miss font-bold"> ⚠ {item.issue}</span>
+                      ) : null}
                     </>
                   ) : (
                     <span className="text-miss font-bold">sin asignar</span>

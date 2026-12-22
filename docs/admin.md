@@ -55,3 +55,18 @@ Rutas: `/admin-panel/crucigramas` (lista y constructor) y `/admin-panel/crucigra
   tablero lo devuelve a Borrador.
 - El script `npm run crossword:generate` y los scripts SQL siguen funcionando como alternativa.
 - Cada cambio queda en `admin_audit_log` (`crossword_words` y `crosswords`).
+
+## Desafíos, rankings e historial (7E)
+
+### Desafíos (`/admin-panel/desafios`)
+Calendario de hoy−3 a hoy+14/30/60 días con la palabra, el personaje y el crucigrama asignados a cada día. Los huecos futuros muestran "Falta asignar" y llevan al listado filtrado para elegir contenido. Avisa (⚠) cuando lo asignado no se podría jugar: palabra o personaje desactivado, personaje sin publicar o crucigrama sin publicar. Servicio: `src/services/admin-challenge-service.ts`. El Resumen (`/admin-panel`) muestra el estado de hoy y cuántos días de la próxima semana tienen huecos.
+
+### Rankings (`/admin-panel/rankings`)
+Lista los resultados publicados por modo (palabra o personaje) y por fecha, en el mismo orden del ranking público (intentos y luego tiempo). Solo hay 7 fechas: la limpieza automática (`purge_old_leaderboard_entries`, pg_cron) borra el resto. Eliminar un resultado usa la función `admin_delete_leaderboard_entry(text)`, que borra la fila y escribe una fila `delete` en `admin_audit_log` con el correo del administrador. No hay un disparador de auditoría en toda la tabla: los jugadores publican constantemente y la limpieza diaria también borra, y eso llenaría el historial. Reglas puras: `src/modules/admin/rankings.ts`.
+
+### Historial (`/admin-panel/historial`)
+Muestra `admin_audit_log` (más reciente primero, 30 por página) con filtros por elemento y por operación, y un detalle "antes → después" por campo. Es solo lectura: el servidor solo tiene `select` sobre esa tabla, y no puede editar ni borrar registros. Reglas de presentación: `src/modules/admin/audit.ts`. Para que un elemento nuevo aparezca con nombre legible hay que añadirlo a `AUDIT_TABLES`.
+
+### Migraciones de la 7E
+- `20261221220000_admin_rankings.sql`: lectura de `leaderboard_entries` y función `admin_delete_leaderboard_entry`.
+- `20261221230000_admin_audit_read.sql`: lectura de `admin_audit_log` para el servidor.

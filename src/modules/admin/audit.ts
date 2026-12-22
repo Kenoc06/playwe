@@ -117,7 +117,15 @@ export function diffChanges(
   return changes.sort((a, b) => a.label.localeCompare(b.label, "es"));
 }
 
-const NAME_FIELDS = ["word", "primary_name", "display_name", "alias", "name", "value", "challenge_date"];
+const NAME_FIELDS = [
+  "word",
+  "primary_name",
+  "display_name",
+  "alias",
+  "name",
+  "value",
+  "challenge_date",
+];
 
 /** Nombre legible del elemento modificado, si se puede deducir. */
 export function recordName(row: Pick<AuditRow, "oldData" | "newData">): string | null {
@@ -133,7 +141,8 @@ export function recordName(row: Pick<AuditRow, "oldData" | "newData">): string |
 /** Frase corta: "Modificó la palabra «David»". */
 export function summarizeAudit(row: AuditRow): string {
   const verb = AUDIT_OPERATIONS.find((item) => item.value === row.operation)?.verb ?? row.operation;
-  const singular = AUDIT_TABLES.find((item) => item.value === row.tableName)?.singular ?? row.tableName;
+  const singular =
+    AUDIT_TABLES.find((item) => item.value === row.tableName)?.singular ?? row.tableName;
   const name = recordName(row);
   return name ? `${verb} ${singular} «${name}»` : `${verb} ${singular}`;
 }

@@ -81,8 +81,8 @@ export async function listAdminWords(actor: string): Promise<ServiceResult<Admin
       .select(SELECT)
       .order("word")
       .range(from, from + 999);
-        if (error) {
-            console.error("listAdminWords:", error.code, error.message, error.details, error.hint);
+    if (error) {
+      console.error("listAdminWords:", error.code, error.message, error.details, error.hint);
       return fail("No se pudieron cargar las palabras.");
     }
     const parsed = z.array(wordRow).safeParse(data ?? []);
@@ -220,7 +220,9 @@ export async function assignWord(
   });
   if (blocked) return fail(blocked);
 
-  const { error } = await supabase.from("daily_words").insert({ word_id: id, challenge_date: date });
+  const { error } = await supabase
+    .from("daily_words")
+    .insert({ word_id: id, challenge_date: date });
   if (isUnique(error)) return fail("Esa fecha acaba de ser ocupada por otra palabra.");
   if (error) return fail("No se pudo programar la palabra.");
   return ok(null);

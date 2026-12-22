@@ -22,7 +22,9 @@ export default async function NewCharacterPage() {
           <CharacterForm
             action={createCharacterAction}
             initial={EMPTY_CHARACTER_VALUES}
-            options={Object.fromEntries(tags.data.map((t) => [t.slug, t.options.map((o) => o.value)]))}
+            options={Object.fromEntries(
+              tags.data.map((t) => [t.slug, t.options.map((o) => o.value)]),
+            )}
             submitLabel="Crear personaje"
             cancelHref={adminHref("/personajes")}
           />

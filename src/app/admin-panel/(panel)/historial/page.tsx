@@ -18,7 +18,8 @@ export const metadata = { title: "Historial" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
 function formatWhen(iso: string): string {
   return new Date(iso).toLocaleString("es", {
@@ -56,8 +57,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
       </h1>
 
       <p className="text-mute text-sm">
-        Registro de los cambios hechos en el contenido: quién, cuándo y qué valor tenía antes y después.
-        Horas de Panamá.
+        Registro de los cambios hechos en el contenido: quién, cuándo y qué valor tenía antes y
+        después. Horas de Panamá.
       </p>
 
       <form method="get" className={`${adminCardClass} flex flex-wrap items-end gap-4`}>
@@ -78,7 +79,12 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
           <label htmlFor="operacion" className={adminLabelClass}>
             Operación
           </label>
-          <select id="operacion" name="operacion" defaultValue={operation ?? ""} className={adminInputClass}>
+          <select
+            id="operacion"
+            name="operacion"
+            defaultValue={operation ?? ""}
+            className={adminInputClass}
+          >
             <option value="">Todas</option>
             {AUDIT_OPERATIONS.map((item) => (
               <option key={item.value} value={item.value}>

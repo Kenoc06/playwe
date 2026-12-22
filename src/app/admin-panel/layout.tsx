@@ -7,4 +7,4 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 md:px-8">{children}</div>;
-}   
+}
