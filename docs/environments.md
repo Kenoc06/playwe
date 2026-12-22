@@ -14,11 +14,12 @@ Ambos proyectos de Supabase usan la misma región (la opción "America", la úni
 
 ## Variables de entorno
 
-| Variable                               | Pública | Production       | Preview y local |
-| -------------------------------------- | ------- | ---------------- | --------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Sí      | URL de `prod`    | URL de `dev`    |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Sí      | clave de `prod`  | clave de `dev`  |
-| `SUPABASE_SERVICE_ROLE_KEY`            | **No**  | secret de `prod` | secret de `dev` |
+| Variable                               | Pública | Production       | Preview y local  |
+| -------------------------------------- | ------- | ---------------- | ---------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Sí      | URL de `prod`    | URL de `dev`     |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Sí      | clave de `prod`  | clave de `dev`   |
+| `SUPABASE_SERVICE_ROLE_KEY`            | **No**  | secret de `prod` | secret de `dev`  |
+| ADMIN_EMAIL                            | **No**  | correo del admin | correo del admin |
 
 - En local se definen en `.env.local`, que Git ignora. El archivo `.env.example` documenta los nombres.
 - En Vercel se definen en **Settings → Environment Variables**, con valores distintos para Production y Preview.

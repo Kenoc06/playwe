@@ -2,9 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [0.8.0] - 2026-12-22
+
+### Añadido
+
+- Script de respaldo y restauración del contenido (`npm run backup`).
+- Cabeceras de seguridad y revisión de permisos de la base de datos.
+- Pruebas e2e de acceso al panel y de pantallas pequeñas.
+
+### Cambiado
+
+- El ranking valida nombre, intentos y tiempo en la base de datos (migración `20261222160000_security_hardening.sql`).
+
+### Corregido
+
+- El calendario ya no se desborda en pantallas de 320px.
+
 ## [0.7.0] - 2026-12-22
 
 ### Añadido
+
 - Panel administrativo en `/admin-panel` (sin enlace público), con acceso solo para el correo del administrador.
 - Gestión de palabras, personajes (con listas cerradas de etiquetas) y crucigramas (banco de palabras, generador y editor manual del tablero).
 - Programación de desafíos diarios sin duplicados y estados de contenido.
@@ -13,6 +30,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - Historial de cambios con filtros y detalle antes/después.
 
 ### Cambiado
+
 - Las páginas públicas pasan al grupo de rutas `(site)`.
 - Las palabras tienen estado (borrador o revisada).
 
