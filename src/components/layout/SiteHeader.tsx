@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TopNav } from "@/components/navigation/TopNav";
@@ -21,11 +22,18 @@ export function SiteHeader() {
           <ArrowLeftIcon />
         </Link>
       ) : null}
-      <Link
-        href="/"
-        className="font-display text-c1 text-[34px] leading-none font-extrabold tracking-tight [text-shadow:3px_3px_0_var(--line)]"
-      >
-        {appConfig.name}
+      <Link href="/" className="flex items-center gap-2">
+        <Image
+          src={appConfig.logo}
+          alt=""
+          width={44}
+          height={35}
+          loading="eager"
+          className={cn(inGame && "hidden sm:block")}
+        />
+        <span className="font-display text-c1 text-[34px] leading-none font-extrabold tracking-tight [text-shadow:3px_3px_0_var(--line)]">
+          {appConfig.name}
+        </span>
       </Link>
       <TopNav />
       <div className="ml-auto lg:ml-0">
