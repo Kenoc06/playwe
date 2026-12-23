@@ -9,6 +9,7 @@ Primera publicación.
 ### Añadido
 
 - Logo e iconos de Playwe.
+- Página de notas de parche (`/novedades`).
 
 ### Eliminado
 
