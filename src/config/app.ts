@@ -8,8 +8,9 @@ export const appConfig = {
   description: "Minijuegos bíblicos diarios.",
   locale: "es",
   timeZone: "America/Panama",
-  logo: "/logos/logo.svg",
-  icon: "/icons/icon.svg",
+  logo: "/logos/logo.png",
+  // Los iconos del navegador son src/app/{favicon.ico,icon.png,apple-icon.png}.
+  icon: "/icon.png",
 } as const;
 
 export type AppConfig = typeof appConfig;

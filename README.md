@@ -1,8 +1,8 @@
 # Playwe
 
-Plataforma web de minijuegos bíblicos diarios. El nombre es provisional y se cambia desde `src/config/app.ts`.
+Plataforma web de minijuegos bíblicos diarios: https://playwe.vercel.app. El nombre se cambia desde `src/config/app.ts`.
 
-**Estado:** Fases 1 a 8 completas. Sigue el lanzamiento (Fase 9)
+**Estado:** versión 1.0.0 publicada (Fases 1 a 9 completas).
 
 ## Modos de juego
 
