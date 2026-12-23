@@ -2,6 +2,8 @@ import { DailyStatus } from "@/components/shared/DailyStatus";
 import { GameCard } from "@/components/shared/GameCard";
 import { GAME_MODES } from "@/config/games";
 import { TodayProgress } from "@/components/shared/TodayProgress";
+import Link from "next/link";
+import { releaseNotes } from "@/config/release-notes";
 
 export default function HomePage() {
   return (
@@ -20,6 +22,9 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
+      <Link href="/novedades" className="text-mute self-center text-sm font-bold underline">
+        Versión {releaseNotes[0].version} · Notas de parche
+      </Link>
     </div>
   );
 }

@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.0.0] - 2026-12-22
+
+Primera publicación.
+
+### Añadido
+
+- Logo e iconos de Playwe.
+- Página de notas de parche (`/novedades`).
+
+### Eliminado
+
+- Imágenes de ejemplo de Next.js.
+
 ## [0.8.0] - 2026-12-22
 
 ### Añadido
