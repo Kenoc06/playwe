@@ -172,6 +172,15 @@ export function WordGame({
             <span className="tabular-nums">{formatElapsed(elapsedMs)}</span>
           </Chip>
         ) : null}
+        {isPast ? null : (
+          <button
+            type="button"
+            onClick={() => setBoardOpen(true)}
+            className="border-line bg-c1 text-on-accent shadow-hard ml-auto rounded-xl border-2 px-3 py-1.5 text-sm font-bold active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          >
+            Clasificación
+          </button>
+        )}
       </div>
 
       <HintPanel
@@ -202,26 +211,24 @@ export function WordGame({
         disabled={!playing}
       />
 
-      <div className="flex flex-wrap gap-2">
-        {playing ? null : (
-          <button
-            type="button"
-            onClick={() => setDialogOpen(true)}
-            className={`${primaryButtonClass} justify-center`}
-          >
-            Ver resultado
-          </button>
-        )}
-        {isPast ? null : (
-          <button
-            type="button"
-            onClick={() => setBoardOpen(true)}
-            className={`${primaryButtonClass} justify-center`}
-          >
-            Clasificación
-          </button>
-        )}
-      </div>
+      {playing ? (
+        <button
+          type="button"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => handleKey("ENTER")}
+          className={`${primaryButtonClass} w-full justify-center text-lg`}
+        >
+          Comprobar palabra
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setDialogOpen(true)}
+          className={`${primaryButtonClass} w-full justify-center`}
+        >
+          Ver resultado
+        </button>
+      )}
 
       <Dialog
         open={dialogOpen && !playing}
