@@ -35,6 +35,8 @@ import { PublishScore } from "./PublishScore";
 
 import { publishWordScore } from "@/app/(site)/palabra/actions";
 
+import { useActiveTime } from "@/hooks/use-active-time";
+
 const noopSubscribe = () => () => {};
 
 export function WordGame({
@@ -66,6 +68,14 @@ export function WordGame({
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const playing = game.status === "playing";
+  useActiveTime(storageKey, playing && game.startedAt !== null, (move) => {
+    const latest = loadSavedGame(readRaw(storageKey), length);
+    if (!latest || latest.status !== "playing" || latest.startedAt === null) return;
+    const startedAt = move(latest.startedAt);
+    if (startedAt !== latest.startedAt) {
+      writeRaw(storageKey, JSON.stringify({ ...latest, startedAt }));
+    }
+  });
 
   function showMessage(text: string) {
     setMessage(text);

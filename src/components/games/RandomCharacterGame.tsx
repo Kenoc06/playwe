@@ -22,6 +22,7 @@ import type { CharacterName } from "@/schemas/character";
 import { CharacterModeTabs } from "./CharacterModeTabs";
 import { CharacterPlayArea } from "./CharacterPlayArea";
 import { CharacterResult } from "./CharacterResult";
+import { useActiveTime } from "@/hooks/use-active-time";
 
 export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
   const raw = useSyncExternalStore(
@@ -40,6 +41,18 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
   const idle = state.targetId === null;
   const playing = game.status === "playing";
   const elapsedMs = getElapsedMs(game, now?.getTime() ?? null);
+
+  useActiveTime(RANDOM_CHARACTER_KEY, playing && game.startedAt !== null, (move) => {
+    const latest = loadRandomState(readRaw(RANDOM_CHARACTER_KEY));
+    if (!latest || latest.game.status !== "playing" || latest.game.startedAt === null) return;
+    const startedAt = move(latest.game.startedAt);
+    if (startedAt !== latest.game.startedAt) {
+      writeRaw(
+        RANDOM_CHARACTER_KEY,
+        JSON.stringify({ ...latest, game: { ...latest.game, startedAt } }),
+      );
+    }
+  });
 
   function startGame() {
     setError(null);

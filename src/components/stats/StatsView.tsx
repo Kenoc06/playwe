@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { primaryButtonClass } from "@/components/shared/styles";
 import { GAME_MODES } from "@/config/games";
-import { useNow } from "@/hooks/use-now";
+import { useServerNow } from "@/hooks/use-server-now";
 import { usePlayRecords } from "@/hooks/use-play-records";
 import { getChallengeDate } from "@/lib/date/panama";
 import { isStorageAvailable } from "@/lib/storage/local-store";
@@ -25,7 +25,7 @@ const HISTORY_LIMIT = 30;
 
 export function StatsView() {
   const records = usePlayRecords();
-  const now = useNow();
+  const now = useServerNow();
   const canSave = useSyncExternalStore(noopSubscribe, isStorageAvailable, () => true);
   const today = now === null ? null : getChallengeDate(now);
 
