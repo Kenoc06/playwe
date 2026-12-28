@@ -5,7 +5,7 @@ import { CrosswordGame } from "./CrosswordGame";
 import Link from "next/link";
 
 export async function CrosswordScreen({ date, today }: { date: string; today: string }) {
-    const result = await getDailyCrossword(date);
+  const result = await getDailyCrossword(date);
   const isToday = date === today;
 
   if (result.status === "empty") {
@@ -29,7 +29,7 @@ export async function CrosswordScreen({ date, today }: { date: string; today: st
     );
   }
 
-    return (
+  return (
     <>
       <CrosswordGame puzzle={result.puzzle} isPast={!isToday} />
       <p className="border-line bg-surface mx-auto mt-10 w-full max-w-2xl rounded-xl border-2 px-4 py-3 text-center text-sm font-medium">

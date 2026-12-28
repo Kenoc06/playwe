@@ -14,7 +14,7 @@ const ROWS = [
 const STATUS_CLASS: Record<KeyStatus, string> = {
   correct: "bg-correct text-on-accent",
   present: "bg-present text-on-accent",
-    absent: "border-transparent bg-transparent text-mute opacity-35",
+  absent: "border-transparent bg-transparent text-mute opacity-35",
 };
 
 const STATUS_LABEL: Record<KeyStatus, string> = {

@@ -8,6 +8,17 @@ export type ReleaseNote = {
 /** Novedades visibles para los jugadores. La versión más reciente va arriba. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.0.1",
+    date: "28 de diciembre de 2026",
+    title: "Más fácil de ver",
+    changes: [
+      "Las letras descartadas del teclado ahora casi desaparecen.",
+      "El crucigrama distingue mejor las casillas con letra de los bloques.",
+      "El modo de personajes ahora se llama «Adivina el personaje».",
+      "Los crucigramas anteriores se juegan desde el Calendario.",
+    ],
+  },
+  {
     version: "1.0.0",
     date: "22 de diciembre de 2026",
     title: "¡Playwe 1.0 ya está lista!",
