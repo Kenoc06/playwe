@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.0.1] - 2026-12-28
+
+### Cambiado
+
+- Las teclas de letras descartadas se muestran casi apagadas.
+- Más contraste entre casillas y bloques del crucigrama, en ambos temas.
+- «Character Dle» pasa a llamarse «Adivina el personaje».
+
+### Eliminado
+
+- Lista de crucigramas anteriores en `/crucigrama`; ahora hay un enlace al Calendario.
+
 ## [1.0.0] - 2026-12-22
 
 Primera publicación.

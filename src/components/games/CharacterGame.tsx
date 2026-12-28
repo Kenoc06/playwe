@@ -76,7 +76,7 @@ export function CharacterGame({ date, names, leaderboard, isPast = false }: Char
 
       <div>
         <h1 className="font-display text-[26px] leading-tight font-extrabold md:text-4xl">
-          Character Dle
+          Adivina el Personaje
         </h1>
         <p className="text-mute text-sm font-medium">{formatChallengeDateLabel(date)}</p>
         {isPast ? (

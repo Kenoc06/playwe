@@ -6,7 +6,7 @@ test("el inicio muestra los tres modos de juego", async ({ page }) => {
   const main = page.getByRole("main");
   // El nombre anclado al inicio evita confundir las tarjetas de juego con la tarjeta de racha,
   // que también menciona los modos.
-  for (const name of ["Adivina la palabra", "Character Dle", "Crucigrama"]) {
+  for (const name of ["Adivina la palabra", "Adivina el personaje", "Crucigrama"]) {
     await expect(main.getByRole("link", { name: new RegExp(`^${name}`) })).toBeVisible();
   }
 });

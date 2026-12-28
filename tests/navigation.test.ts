@@ -30,7 +30,7 @@ describe("NAV_ITEMS", () => {
     expect(NAV_ITEMS.map((i) => i.label)).toEqual([
       "Inicio",
       "Adivina la palabra",
-      "Character Dle",
+      "Adivina el personaje",
       "Crucigrama",
       "Calendario",
       "Estadísticas",
