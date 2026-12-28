@@ -140,7 +140,7 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
           error={error}
           onSelect={onSelect}
           onShowResult={() => setDialogOpen(true)}
-          toolbar={playing ? null : playAgain}
+          toolbar={playAgain}
         />
       )}
 

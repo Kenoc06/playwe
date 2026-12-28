@@ -302,7 +302,7 @@ export function CrosswordGame({
         </div>
       )}
 
-      <LetterKeyboard states={{}} onKey={handleKey} disabled={finished} hideEnter />
+      <LetterKeyboard states={{}} onKey={handleKey} disabled={finished} />
 
       <div className="pt-4">
         <ClueList

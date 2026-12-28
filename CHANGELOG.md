@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.1.0] - 2026-12-28
+
+### Añadido
+
+- Botón «Comprobar palabra» en Adivina la palabra.
+- Ventana de notas de parche en el encabezado, con aviso de novedades y enlace a los Releases de GitHub.
+
+### Cambiado
+
+- El botón de clasificación de la palabra está junto a los intentos.
+- «Jugar otra» está siempre visible en Personaje aleatorio y sirve para reiniciar.
+
+### Eliminado
+
+- Tecla ENTER del teclado en pantalla y página `/novedades`.
+
 ## [1.0.2] - 2026-12-28
 
 ### Cambiado
