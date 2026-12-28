@@ -8,6 +8,15 @@ export type ReleaseNote = {
 /** Novedades visibles para los jugadores. La versión más reciente va arriba. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.0.2",
+    date: "28 de diciembre de 2026",
+    title: "Tu tiempo es justo",
+    changes: [
+      "El cronómetro ahora solo cuenta mientras estás en el sitio.",
+      "La cuenta regresiva del nuevo desafío ya no depende del reloj de tu dispositivo.",
+    ],
+  },
+  {
     version: "1.0.1",
     date: "28 de diciembre de 2026",
     title: "Más fácil de ver",

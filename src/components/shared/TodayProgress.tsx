@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { STATUS_LABEL, StatusDot } from "@/components/calendar/StatusDot";
 import { getGameMode } from "@/config/games";
-import { useNow } from "@/hooks/use-now";
+import { useServerNow } from "@/hooks/use-server-now";
 import { usePlayRecords } from "@/hooks/use-play-records";
 import { getChallengeDate } from "@/lib/date/panama";
 import { buildStreakSummary } from "@/modules/statistics";
 
 export function TodayProgress() {
   const records = usePlayRecords();
-  const now = useNow();
+  const now = useServerNow();
   const today = now === null ? null : getChallengeDate(now);
 
   const summary = useMemo(

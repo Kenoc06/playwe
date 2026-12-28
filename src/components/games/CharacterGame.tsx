@@ -23,6 +23,7 @@ import { CharacterResult } from "./CharacterResult";
 import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
 import { Chip } from "@/components/shared/Chip";
+import { useActiveTime } from "@/hooks/use-active-time";
 
 type CharacterGameProps = {
   date: string;
@@ -50,6 +51,15 @@ export function CharacterGame({ date, names, leaderboard, isPast = false }: Char
 
   const playing = game.status === "playing";
   const elapsedMs = getElapsedMs(game, now?.getTime() ?? null);
+
+  useActiveTime(storageKey, playing && game.startedAt !== null, (move) => {
+    const latest = loadCharacterGame(readRaw(storageKey));
+    if (!latest || latest.status !== "playing" || latest.startedAt === null) return;
+    const startedAt = move(latest.startedAt);
+    if (startedAt !== latest.startedAt) {
+      writeRaw(storageKey, JSON.stringify({ ...latest, startedAt }));
+    }
+  });
 
   function onSelect(characterId: string) {
     setError(null);

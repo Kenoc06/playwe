@@ -1,13 +1,13 @@
 "use client";
 
-import { useNow } from "@/hooks/use-now";
+import { useServerNow } from "@/hooks/use-server-now";
 import { formatChallengeDateLabel, formatCountdown } from "@/lib/date/format";
 import { getChallengeDate, msUntilNextChallenge } from "@/lib/date/panama";
 import { Chip } from "./Chip";
 import { ClockIcon } from "./icons";
 
 export function DailyStatus() {
-  const now = useNow();
+  const now = useServerNow();
 
   return (
     <div className="flex flex-col gap-2.5">
