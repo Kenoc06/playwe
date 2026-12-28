@@ -32,10 +32,9 @@ import { WordResult } from "./WordResult";
 import type { LeaderboardRow } from "@/schemas/leaderboard";
 import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
-
 import { publishWordScore } from "@/app/(site)/palabra/actions";
-
 import { useActiveTime } from "@/hooks/use-active-time";
+import { useReveal } from "@/hooks/use-reveal";
 
 const noopSubscribe = () => () => {};
 
@@ -68,6 +67,7 @@ export function WordGame({
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const playing = game.status === "playing";
+  const reveal = useReveal(length * 180 + 500);
   useActiveTime(storageKey, playing && game.startedAt !== null, (move) => {
     const latest = loadSavedGame(readRaw(storageKey), length);
     if (!latest || latest.status !== "playing" || latest.startedAt === null) return;
@@ -103,6 +103,7 @@ export function WordGame({
       startedAt: game.startedAt ?? timestamp,
       finishedAt: next.status === "playing" ? null : timestamp,
     };
+    reveal.start(game.guesses.length);
     writeRaw(storageKey, JSON.stringify(saved));
     setCurrent("");
   }
@@ -203,10 +204,16 @@ export function WordGame({
         {message}
       </p>
 
-      <WordBoard length={length} guesses={game.guesses} current={current} playing={playing} />
+      <WordBoard
+        length={length}
+        guesses={game.guesses}
+        current={current}
+        playing={playing}
+        revealRow={reveal.index}
+      />
 
       <LetterKeyboard
-        states={buildKeyboardState(game.guesses)}
+        states={buildKeyboardState(reveal.active ? game.guesses.slice(0, -1) : game.guesses)}
         onKey={handleKey}
         disabled={!playing}
       />
@@ -231,7 +238,7 @@ export function WordGame({
       )}
 
       <Dialog
-        open={dialogOpen && !playing}
+        open={dialogOpen && !playing && !reveal.active}
         onClose={() => setDialogOpen(false)}
         title={game.status === "won" ? "¡Felicidades!" : "No lo lograste esta vez"}
       >

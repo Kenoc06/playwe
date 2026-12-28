@@ -23,6 +23,7 @@ type CharacterPlayAreaProps = {
   onShowResult: () => void;
   /** Botones extra que se muestran antes del campo de búsqueda. */
   toolbar?: ReactNode;
+  fresh?: number | null;
 };
 
 export function CharacterPlayArea({
@@ -34,6 +35,7 @@ export function CharacterPlayArea({
   onSelect,
   onShowResult,
   toolbar,
+  fresh,
 }: CharacterPlayAreaProps) {
   const canSave = useSyncExternalStore(noopSubscribe, isStorageAvailable, () => true);
   const playing = game.status === "playing";
@@ -92,7 +94,7 @@ export function CharacterPlayArea({
 
       <ol className="flex flex-col gap-3">
         {rows.map(({ result, number }) => (
-          <GuessRow key={number} result={result} number={number} />
+          <GuessRow key={number} result={result} number={number} animate={number === fresh} />
         ))}
       </ol>
     </>
