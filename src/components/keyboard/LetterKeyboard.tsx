@@ -14,7 +14,7 @@ const ROWS = [
 const STATUS_CLASS: Record<KeyStatus, string> = {
   correct: "bg-correct text-on-accent",
   present: "bg-present text-on-accent",
-  absent: "bg-absent text-ink",
+  absent: "border-transparent bg-transparent text-mute opacity-35",
 };
 
 const STATUS_LABEL: Record<KeyStatus, string> = {
@@ -65,8 +65,9 @@ export function LetterKeyboard({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => onKey(key)}
                   className={cn(
-                    "border-line grid h-13 min-w-0 place-items-center rounded-[10px] border-2 font-bold shadow-[0_3px_0_var(--line)] active:translate-y-0.75 active:shadow-none disabled:pointer-events-none disabled:opacity-50",
+                    "grid h-13 min-w-0 place-items-center rounded-[10px] border-2 font-bold active:translate-y-0.75 active:shadow-none disabled:pointer-events-none disabled:opacity-50",
                     wide ? "flex-[1.6] text-xs" : "flex-1 text-base",
+                    status !== "absent" && "border-line shadow-[0_3px_0_var(--line)]",
                     status ? STATUS_CLASS[status] : "bg-surface-2 text-ink",
                   )}
                 >

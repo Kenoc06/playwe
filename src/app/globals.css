@@ -21,6 +21,10 @@
   --absent: #3a3668;
   --miss: #ff5d7a;
   --on-accent: #12102b;
+  --cell: #f3f0ff;
+  --cell-ink: #12102b;
+  --cell-active: #c9beff;
+  --block: #0a0818;
 }
 
 :root[data-theme="light"] {
@@ -39,6 +43,10 @@
   --absent: #cfc9ee;
   --miss: #ff6b86;
   --on-accent: #1a1640;
+  --cell: #ffffff;
+  --cell-ink: #1a1640;
+  --cell-active: #d9d2ff;
+  --block: #1a1640;
 }
 
 @theme inline {
@@ -56,7 +64,10 @@
   --color-absent: var(--absent);
   --color-miss: var(--miss);
   --color-on-accent: var(--on-accent);
-
+  --color-cell: var(--cell);
+  --color-cell-ink: var(--cell-ink);
+  --color-cell-active: var(--cell-active);
+  --color-block: var(--block);
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
