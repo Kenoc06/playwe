@@ -13,7 +13,7 @@ export const GAME_MODES = [
   },
   {
     id: "character",
-    name: "Character Dle",
+    name: "Adivina el personaje",
     href: "/personajes",
     description: "Adivina el personaje comparando sus características.",
     accent: "c2",

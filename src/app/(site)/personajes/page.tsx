@@ -7,7 +7,7 @@ import { getChallengeDate } from "@/lib/date/panama";
 import { getCharacterNames, hasDailyCharacter } from "@/services/character-service";
 import { getLeaderboard } from "@/services/leaderboard-service";
 
-export const metadata: Metadata = { title: "Character Dle" };
+export const metadata: Metadata = { title: "Adivina el personaje" };
 
 export default async function CharacterPage() {
   await connection();

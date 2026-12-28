@@ -7,7 +7,7 @@ import { StateMessage } from "@/components/shared/StateMessage";
 import { getChallengeDate, isValidChallengeDate } from "@/lib/date/panama";
 import { getCharacterNames, hasDailyCharacter } from "@/services/character-service";
 
-export const metadata: Metadata = { title: "Character Dle" };
+export const metadata: Metadata = { title: "Adivina el personaje" };
 
 export default async function PastCharacterPage({
   params,

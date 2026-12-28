@@ -32,7 +32,7 @@ export function CrosswordGrid({
       const cell = model.cells.get(key);
 
       if (!cell) {
-        items.push(<div key={key} aria-hidden="true" className="bg-bg aspect-square" />);
+        items.push(<div key={key} aria-hidden="true" className="bg-block aspect-square" />);
         continue;
       }
 
@@ -43,8 +43,8 @@ export function CrosswordGrid({
         : isCursor
           ? "bg-c1 text-on-accent"
           : activeKeys.has(key)
-            ? "bg-surface-2 text-ink"
-            : "bg-surface text-ink";
+            ? "bg-cell-active text-cell-ink"
+            : "bg-cell text-cell-ink";
       const delay = celebrating.get(key);
 
       items.push(
