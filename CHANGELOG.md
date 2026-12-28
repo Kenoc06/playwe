@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.0.2] - 2026-12-28
+
+### Cambiado
+
+- El cronómetro se pausa fuera del sitio en los tres modos (cambia la especificación 6.8).
+
+### Corregido
+
+- La cuenta regresiva y la fecha del inicio y de las estadísticas usan la hora del servidor.
+
 ## [1.0.1] - 2026-12-28
 
 ### Cambiado

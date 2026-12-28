@@ -29,6 +29,7 @@ import type { CrosswordPuzzle } from "@/schemas/crossword";
 import { ClueList } from "./crossword/ClueList";
 import { CrosswordGrid } from "./crossword/CrosswordGrid";
 import { CrosswordResult } from "./crossword/CrosswordResult";
+import { useActiveTime } from "@/hooks/use-active-time";
 
 const noopSubscribe = () => () => {};
 
@@ -80,6 +81,15 @@ export function CrosswordGame({
 
   const finished = progress.finishedAt !== null;
   const dateLabel = formatChallengeDateLabel(puzzle.challengeDate);
+
+  useActiveTime(storageKey, !finished && progress.startedAt !== null, (move) => {
+    const latest = parseProgress(readRaw(storageKey), model);
+    if (latest.finishedAt !== null || latest.startedAt === null) return;
+    const startedAt = move(latest.startedAt);
+    if (startedAt !== latest.startedAt) {
+      writeRaw(storageKey, serializeProgress({ ...latest, startedAt }));
+    }
+  });
 
   function showMessage(text: string) {
     setMessage(text);

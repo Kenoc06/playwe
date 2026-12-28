@@ -27,8 +27,12 @@
 - Character Dle aleatorio: el servidor elige el personaje (`get_random_character_id`), evitando repetir el
   anterior si hay más de uno. La partida se guarda en `playwe:v1:character-random`. No tiene
   leaderboard ni afecta la racha.
+
 - Leaderboard de Character Dle: mismas tablas, funciones y limpieza de 7 días que Adivina la palabra
   (`game_mode = 'character'`). Solo se puede publicar el desafío de hoy o de ayer.
+
+- El tiempo empieza con el primer intento y, desde la 1.0.2, en los tres modos solo cuenta
+  mientras el sitio está a la vista (cambia la especificación 6.8).
 
 ## Fase 6: sistema general
 
