@@ -149,3 +149,12 @@ export function BackspaceIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function MegaphoneIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3 10v4a1 1 0 0 0 1 1h3l9 5V4L7 9H4a1 1 0 0 0-1 1z" />
+      <path d="M19 9a4 4 0 0 1 0 6M7 15l1 6h3l-1-5" />
+    </Svg>
+  );
+}

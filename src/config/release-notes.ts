@@ -8,6 +8,17 @@ export type ReleaseNote = {
 /** Novedades visibles para los jugadores. La versión más reciente va arriba. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.1.0",
+    date: "28 de diciembre de 2026",
+    title: "Más cómodo de jugar",
+    changes: [
+      "Nuevo botón «Comprobar palabra» debajo del teclado.",
+      "La clasificación ahora está junto a tus intentos.",
+      "Las notas de parche se abren desde el icono del megáfono.",
+      "En Personaje aleatorio puedes pulsar «Jugar otra» cuando quieras.",
+    ],
+  },
+  {
     version: "1.0.2",
     date: "28 de diciembre de 2026",
     title: "Tu tiempo es justo",
