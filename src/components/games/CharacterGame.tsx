@@ -24,6 +24,8 @@ import { LeaderboardList } from "./LeaderboardList";
 import { PublishScore } from "./PublishScore";
 import { Chip } from "@/components/shared/Chip";
 import { useActiveTime } from "@/hooks/use-active-time";
+import { flushSync } from "react-dom";
+import { useReveal } from "@/hooks/use-reveal";
 
 type CharacterGameProps = {
   date: string;
@@ -50,6 +52,7 @@ export function CharacterGame({ date, names, leaderboard, isPast = false }: Char
   const [pending, startTransition] = useTransition();
 
   const playing = game.status === "playing";
+  const reveal = useReveal(1500);
   const elapsedMs = getElapsedMs(game, now?.getTime() ?? null);
 
   useActiveTime(storageKey, playing && game.startedAt !== null, (move) => {
@@ -76,6 +79,7 @@ export function CharacterGame({ date, names, leaderboard, isPast = false }: Char
         clickedAt,
         receivedAt: Date.now(),
       });
+      flushSync(() => reveal.start(next.guesses.length));
       writeRaw(storageKey, JSON.stringify(next));
     });
   }
@@ -115,10 +119,11 @@ export function CharacterGame({ date, names, leaderboard, isPast = false }: Char
             </button>
           )
         }
+        fresh={reveal.index}
       />
 
       <Dialog
-        open={dialogOpen && !playing}
+        open={dialogOpen && !playing && !reveal.active}
         onClose={() => setDialogOpen(false)}
         title="¡Felicidades!"
       >

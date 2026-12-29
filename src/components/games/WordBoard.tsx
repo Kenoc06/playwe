@@ -19,9 +19,10 @@ type WordBoardProps = {
   guesses: readonly Guess[];
   current: string;
   playing: boolean;
+  revealRow?: number | null;
 };
 
-export function WordBoard({ length, guesses, current, playing }: WordBoardProps) {
+export function WordBoard({ length, guesses, current, playing, revealRow }: WordBoardProps) {
   const typed = Array.from(current);
   const textSize = length <= 6 ? "text-2xl" : length <= 9 ? "text-xl" : "text-base";
 
@@ -57,7 +58,9 @@ export function WordBoard({ length, guesses, current, playing }: WordBoardProps)
                 "border-line font-display shadow-hard grid aspect-square place-items-center rounded-xl border-2 font-extrabold",
                 textSize,
                 status ? STATUS_CLASS[status] : letter ? "border-ink bg-surface-2" : "bg-surface",
+                status && row === revealRow && `tile-flip face-${status}`,
               )}
+              style={row === revealRow ? { animationDelay: `${col * 180}ms` } : undefined}
             >
               {letter ? (
                 <>

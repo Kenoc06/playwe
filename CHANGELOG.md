@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.2.0] - 2026-12-28
+
+### Añadido
+
+- Modo «Palabra aleatoria» en `/palabra/aleatoria` (migración `20261228150000_random_word.sql`).
+- Animaciones de volteo en las casillas de la palabra y en las características del personaje.
+
 ## [1.1.0] - 2026-12-28
 
 ### Añadido

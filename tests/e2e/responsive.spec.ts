@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 const PAGES = [
   "/",
   "/palabra",
+  "/palabra/aleatoria",
   "/personajes",
   "/personajes/aleatorio",
   "/crucigrama",
