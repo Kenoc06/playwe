@@ -54,4 +54,10 @@ describe("modos de ranking", () => {
     expect(rankingModeLabel("word")).toBe("Palabra");
     expect(rankingModeLabel("character")).toBe("Personaje");
   });
+  it("solo acepta los tres modos diarios", () => {
+    expect(isRankingMode("word")).toBe(true);
+    expect(isRankingMode("character")).toBe(true);
+    expect(isRankingMode("crossword")).toBe(true);
+    expect(isRankingMode("")).toBe(false);
+  });
 });

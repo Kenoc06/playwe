@@ -105,7 +105,7 @@ export default async function RankingsPage({ searchParams }: { searchParams: Sea
                 <tr className="text-mute">
                   <th className="py-1 pr-3 font-bold">#</th>
                   <th className="px-3 py-1 font-bold">Nombre</th>
-                  <th className="px-3 py-1 font-bold">Intentos</th>
+                  {mode !== "crossword" ? <th className="px-3 py-1 font-bold">Intentos</th> : null}
                   <th className="px-3 py-1 font-bold">Tiempo</th>
                   <th className="px-3 py-1 font-bold">Acción</th>
                 </tr>
@@ -115,7 +115,7 @@ export default async function RankingsPage({ searchParams }: { searchParams: Sea
                   <tr key={entry.id} className="border-line border-t-2 align-top">
                     <td className="py-2 pr-3">{index + 1}</td>
                     <td className="px-3 py-2 font-bold break-all">{entry.displayName}</td>
-                    <td className="px-3 py-2">{entry.attempts}</td>
+                    {mode !== "crossword" ? <td className="px-3 py-2">{entry.attempts}</td> : null}
                     <td className="px-3 py-2 whitespace-nowrap">
                       {formatDuration(entry.completionMs)}
                     </td>

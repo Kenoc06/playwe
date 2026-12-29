@@ -1,12 +1,15 @@
 import { StateMessage } from "@/components/shared/StateMessage";
 import { getDailyCrossword } from "@/services/crossword-service";
 import { CrosswordGame } from "./CrosswordGame";
-//import { CrosswordHistory } from "./CrosswordHistory";
 import Link from "next/link";
+import { getLeaderboard } from "@/services/leaderboard-service";
 
 export async function CrosswordScreen({ date, today }: { date: string; today: string }) {
-  const result = await getDailyCrossword(date);
   const isToday = date === today;
+  const [result, leaderboard] = await Promise.all([
+    getDailyCrossword(date),
+    isToday ? getLeaderboard("crossword", date) : null,
+  ]);
 
   if (result.status === "empty") {
     return (
@@ -31,7 +34,7 @@ export async function CrosswordScreen({ date, today }: { date: string; today: st
 
   return (
     <>
-      <CrosswordGame puzzle={result.puzzle} isPast={!isToday} />
+      <CrosswordGame puzzle={result.puzzle} leaderboard={leaderboard} isPast={!isToday} />
       <p className="border-line bg-surface mx-auto mt-10 w-full max-w-2xl rounded-xl border-2 px-4 py-3 text-center text-sm font-medium">
         ¿Quieres jugar más crucigramas? Juega los días anteriores desde el{" "}
         <Link href="/calendario" className="font-bold underline underline-offset-4">
