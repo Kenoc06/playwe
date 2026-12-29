@@ -92,3 +92,8 @@ export function summarizeProgress(raw: string | null): ProgressSummary {
     return "new";
   }
 }
+
+/** Guarda el nombre con el que ya se publicó el resultado de esa fecha. */
+export function crosswordPublishedKey(date: string): string {
+  return `playwe:v1:crossword-published:${date}`;
+}

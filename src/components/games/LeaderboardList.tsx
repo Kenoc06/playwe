@@ -1,7 +1,13 @@
 import { formatElapsed } from "@/lib/date/format";
 import type { LeaderboardRow } from "@/schemas/leaderboard";
 
-export function LeaderboardList({ rows }: { rows: readonly LeaderboardRow[] | null }) {
+export function LeaderboardList({
+  rows,
+  showAttempts = true,
+}: {
+  rows: readonly LeaderboardRow[] | null;
+  showAttempts?: boolean;
+}) {
   if (rows === null) {
     return <p className="text-mute">No pudimos cargar la clasificación.</p>;
   }
@@ -17,7 +23,7 @@ export function LeaderboardList({ rows }: { rows: readonly LeaderboardRow[] | nu
         >
           <span className="font-display w-6 text-center font-extrabold">{index + 1}</span>
           <span className="min-w-0 flex-1 truncate font-bold">{row.name}</span>
-          <span className="text-mute text-sm">{row.attempts} int.</span>
+          {showAttempts ? <span className="text-mute text-sm">{row.attempts} int.</span> : null}
           <span className="text-sm font-bold tabular-nums">{formatElapsed(row.timeMs)}</span>
         </li>
       ))}
