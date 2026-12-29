@@ -8,6 +8,15 @@ export type ReleaseNote = {
 /** Novedades visibles para los jugadores. La versión más reciente va arriba. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.3.0",
+    date: "28 de diciembre de 2026",
+    title: "Compite en el crucigrama",
+    changes: [
+      "El crucigrama del día ya tiene clasificación por tiempo.",
+      "Publica tu nombre al completarlo, si quieres.",
+    ],
+  },
+  {
     version: "1.2.0",
     date: "28 de diciembre de 2026",
     title: "Palabra aleatoria y más movimiento",
