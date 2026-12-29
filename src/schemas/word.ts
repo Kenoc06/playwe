@@ -15,3 +15,11 @@ export const dailyWordSchema = z
   }));
 
 export type DailyWord = z.output<typeof dailyWordSchema>;
+
+export const randomWordSchema = z.object({
+  word: z.string().regex(/^[A-ZÑ]{3,12}$/),
+  hint: z.string().min(1),
+  meaning: z.string().nullable(),
+});
+
+export type RandomWord = z.infer<typeof randomWordSchema>;
