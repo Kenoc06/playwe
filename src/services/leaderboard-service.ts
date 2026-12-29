@@ -9,7 +9,7 @@ import {
 } from "@/schemas/leaderboard";
 import { z } from "zod";
 
-export type GameModeId = "word" | "character";
+export type GameModeId = "word" | "character" | "crossword";
 
 export async function publishScore(mode: GameModeId, input: PublishScoreInput): Promise<boolean> {
   const supabase = await createClient();

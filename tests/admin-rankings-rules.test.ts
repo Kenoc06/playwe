@@ -43,21 +43,16 @@ describe("formatDuration", () => {
 });
 
 describe("modos de ranking", () => {
-  it("solo acepta palabra y personaje", () => {
+  it("solo acepta los tres modos diarios", () => {
     expect(isRankingMode("word")).toBe(true);
     expect(isRankingMode("character")).toBe(true);
-    expect(isRankingMode("crossword")).toBe(false);
+    expect(isRankingMode("crossword")).toBe(true);
     expect(isRankingMode("")).toBe(false);
   });
 
   it("da una etiqueta legible", () => {
     expect(rankingModeLabel("word")).toBe("Palabra");
     expect(rankingModeLabel("character")).toBe("Personaje");
-  });
-  it("solo acepta los tres modos diarios", () => {
-    expect(isRankingMode("word")).toBe(true);
-    expect(isRankingMode("character")).toBe(true);
-    expect(isRankingMode("crossword")).toBe(true);
-    expect(isRankingMode("")).toBe(false);
+    expect(rankingModeLabel("crossword")).toBe("Crucigrama");
   });
 });
