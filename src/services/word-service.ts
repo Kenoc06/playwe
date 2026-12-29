@@ -1,7 +1,7 @@
 import "server-only";
 import { isValidChallengeDate } from "@/lib/date/panama";
 import { createClient } from "@/lib/supabase/server";
-import { dailyWordSchema, type DailyWord } from "@/schemas/word";
+import { dailyWordSchema, randomWordSchema, type DailyWord, type RandomWord } from "@/schemas/word";
 import { challengeDatesSchema } from "@/schemas/challenge-dates";
 
 export type DailyWordResult =
@@ -27,5 +27,13 @@ export async function getWordDates(): Promise<string[] | null> {
   if (error) return null;
 
   const parsed = challengeDatesSchema.safeParse(data ?? []);
+  return parsed.success ? parsed.data : null;
+}
+
+export async function getRandomWord(exclude: string | null): Promise<RandomWord | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("get_random_word", { p_exclude: exclude });
+  if (error || !data || data.length === 0) return null;
+  const parsed = randomWordSchema.safeParse(data[0]);
   return parsed.success ? parsed.data : null;
 }

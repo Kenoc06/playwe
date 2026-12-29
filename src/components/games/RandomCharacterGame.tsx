@@ -23,6 +23,8 @@ import { CharacterModeTabs } from "./CharacterModeTabs";
 import { CharacterPlayArea } from "./CharacterPlayArea";
 import { CharacterResult } from "./CharacterResult";
 import { useActiveTime } from "@/hooks/use-active-time";
+import { flushSync } from "react-dom";
+import { useReveal } from "@/hooks/use-reveal";
 
 export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
   const raw = useSyncExternalStore(
@@ -40,6 +42,7 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
 
   const idle = state.targetId === null;
   const playing = game.status === "playing";
+  const reveal = useReveal(1500);
   const elapsedMs = getElapsedMs(game, now?.getTime() ?? null);
 
   useActiveTime(RANDOM_CHARACTER_KEY, playing && game.startedAt !== null, (move) => {
@@ -63,6 +66,7 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
         setError(response.message);
         return;
       }
+      reveal.reset();
       writeRaw(RANDOM_CHARACTER_KEY, JSON.stringify(startRandomGame(latest, response.targetId)));
       setDialogOpen(true);
     });
@@ -86,6 +90,7 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
         clickedAt,
         receivedAt: Date.now(),
       });
+      flushSync(() => reveal.start(next.game.guesses.length));
       writeRaw(RANDOM_CHARACTER_KEY, JSON.stringify(next));
     });
   }
@@ -141,11 +146,12 @@ export function RandomCharacterGame({ names }: { names: CharacterName[] }) {
           onSelect={onSelect}
           onShowResult={() => setDialogOpen(true)}
           toolbar={playAgain}
+          fresh={reveal.index}
         />
       )}
 
       <Dialog
-        open={dialogOpen && !idle && !playing}
+        open={dialogOpen && !idle && !playing && !reveal.active}
         onClose={() => setDialogOpen(false)}
         title="¡Felicidades!"
       >

@@ -60,3 +60,10 @@
 - **Eliminación de rankings con registro propio.** Se audita cada eliminación hecha desde el panel mediante una función, no con un disparador sobre toda la tabla, para que las publicaciones de los jugadores y la limpieza automática no llenen el historial.
 - **Historial inmutable desde la aplicación.** El servidor solo lee `admin_audit_log`; las correcciones, si hicieran falta, se hacen desde el SQL Editor.
 - **Sin moderación de crucigramas ni de modos aleatorios:** no tienen ranking (especificación 10).
+
+## Palabra aleatoria (1.2.0)
+
+- El servidor elige la palabra (`get_random_word`): excluye la de hoy, las inactivas y los borradores.
+  Las programadas para fechas futuras pueden salir (decisión del propietario).
+- La partida se guarda en `playwe:v1:word-random`. No cuenta para la racha, las estadísticas ni la
+  clasificación.

@@ -8,6 +8,16 @@ export type ReleaseNote = {
 /** Novedades visibles para los jugadores. La versión más reciente va arriba. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: "1.2.0",
+    date: "28 de diciembre de 2026",
+    title: "Palabra aleatoria y más movimiento",
+    changes: [
+      "Nuevo modo «Palabra aleatoria» para seguir jugando cuando quieras.",
+      "Las casillas de la palabra ahora se voltean al comprobar.",
+      "Las características de cada personaje aparecen como cartas.",
+    ],
+  },
+  {
     version: "1.1.0",
     date: "28 de diciembre de 2026",
     title: "Más cómodo de jugar",
