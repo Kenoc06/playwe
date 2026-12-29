@@ -3,6 +3,7 @@ import { addDays } from "@/lib/date/panama";
 export const RANKING_MODES = [
   { value: "word", label: "Palabra" },
   { value: "character", label: "Personaje" },
+  { value: "crossword", label: "Crucigrama" },
 ] as const;
 
 export type RankingMode = (typeof RANKING_MODES)[number]["value"];

@@ -24,12 +24,17 @@ import {
   parseProgress,
   progressStorageKey,
   serializeProgress,
+  crosswordPublishedKey,
 } from "@/modules/crossword-game/progress";
 import type { CrosswordPuzzle } from "@/schemas/crossword";
 import { ClueList } from "./crossword/ClueList";
 import { CrosswordGrid } from "./crossword/CrosswordGrid";
 import { CrosswordResult } from "./crossword/CrosswordResult";
 import { useActiveTime } from "@/hooks/use-active-time";
+import { publishCrosswordScore } from "@/app/(site)/crucigrama/actions";
+import type { LeaderboardRow } from "@/schemas/leaderboard";
+import { LeaderboardList } from "./LeaderboardList";
+import { PublishScore } from "./PublishScore";
 
 const noopSubscribe = () => () => {};
 
@@ -47,9 +52,11 @@ const toolButtonClass =
 
 export function CrosswordGame({
   puzzle,
+  leaderboard,
   isPast = false,
 }: {
   puzzle: CrosswordPuzzle;
+  leaderboard: readonly LeaderboardRow[] | null;
   isPast?: boolean;
 }) {
   const model = useMemo(() => buildBoardModel(puzzle), [puzzle]);
@@ -78,6 +85,7 @@ export function CrosswordGame({
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dialogTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [boardOpen, setBoardOpen] = useState(false);
 
   const finished = progress.finishedAt !== null;
   const dateLabel = formatChallengeDateLabel(puzzle.challengeDate);
@@ -221,6 +229,15 @@ export function CrosswordGame({
           </Chip>
         ) : null}
         {isPast ? <Chip>Fecha anterior · no afecta tu racha</Chip> : null}
+        {isPast ? null : (
+          <button
+            type="button"
+            onClick={() => setBoardOpen(true)}
+            className="border-line bg-c1 text-on-accent shadow-hard ml-auto rounded-xl border-2 px-3 py-1.5 text-sm font-bold active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          >
+            Clasificación
+          </button>
+        )}
       </div>
 
       {canSave ? null : (
@@ -321,12 +338,26 @@ export function CrosswordGame({
         }}
         title="¡Felicidades!"
       >
-        <CrosswordResult
-          dateLabel={dateLabel}
-          elapsedMs={elapsed}
-          answers={answers}
-          confetti={confetti}
-        />
+        <div className="flex flex-col gap-5">
+          <CrosswordResult
+            dateLabel={dateLabel}
+            elapsedMs={elapsed}
+            answers={answers}
+            confetti={confetti}
+          />
+          {!isPast && finished ? (
+            <PublishScore
+              date={puzzle.challengeDate}
+              attempts={1}
+              completionMs={elapsed}
+              storageKey={crosswordPublishedKey(puzzle.challengeDate)}
+              onPublish={publishCrosswordScore}
+            />
+          ) : null}
+        </div>
+      </Dialog>
+      <Dialog open={boardOpen} onClose={() => setBoardOpen(false)} title="Clasificación de hoy">
+        <LeaderboardList rows={leaderboard} showAttempts={false} />
       </Dialog>
     </div>
   );

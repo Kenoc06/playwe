@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El proyecto usa versionado semántico.
 
+## [1.3.0] - 2026-12-28
+
+### Añadido
+
+- Clasificación del crucigrama diario por tiempo (migración `20261228200000_crossword_leaderboard.sql`).
+- El crucigrama en la moderación de rankings del panel administrativo.
+
 ## [1.2.0] - 2026-12-28
 
 ### Añadido
